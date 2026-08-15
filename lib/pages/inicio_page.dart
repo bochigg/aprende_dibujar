@@ -63,6 +63,10 @@ class _InicioPageState extends State<InicioPage> {
       text: await _usuarioService.obtenerNombre() ?? '',
     );
 
+    if (!mounted) {
+      return;
+    }
+
     final nuevoNombre = await showDialog<String>(
       context: context,
       barrierDismissible: !esPrimeraVez,

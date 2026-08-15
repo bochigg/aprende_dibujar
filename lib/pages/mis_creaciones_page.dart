@@ -101,6 +101,15 @@ class _AlbumCreaciones extends StatelessWidget {
               fontWeight: FontWeight.w600,
             ),
           ),
+          const SizedBox(height: 4),
+          Text(
+            'Tocá una imagen para verla más grande.',
+            style: TextStyle(
+              color: Colors.brown.shade500,
+              fontSize: 13,
+              fontWeight: FontWeight.w500,
+            ),
+          ),
           const SizedBox(height: 18),
           Expanded(
             child: GridView.builder(
@@ -130,7 +139,7 @@ class _FotoAlbum extends StatelessWidget {
   Widget build(BuildContext context) {
     return Material(
       color: Colors.white,
-      borderRadius: BorderRadius.circular(8),
+      borderRadius: BorderRadius.circular(14),
       elevation: 4,
       child: InkWell(
         onTap: () => Navigator.of(context).push(
@@ -138,16 +147,16 @@ class _FotoAlbum extends StatelessWidget {
             builder: (_) => _VisorCreacionPage(creacion: creacion),
           ),
         ),
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(14),
         child: Padding(
-          padding: const EdgeInsets.all(8),
+          padding: const EdgeInsets.all(10),
           child: Column(
             children: [
               Expanded(
                 child: Hero(
                   tag: creacion.fotoPath,
                   child: ClipRRect(
-                    borderRadius: BorderRadius.circular(5),
+                    borderRadius: BorderRadius.circular(10),
                     child: Image.file(
                       File(creacion.fotoPath),
                       width: double.infinity,
@@ -271,7 +280,7 @@ class _AlbumVacio extends StatelessWidget {
             ),
             const SizedBox(height: 10),
             Text(
-              'Cuando termines un dibujo y le saques una foto, aparecerá aquí para que puedas mostrarlo.',
+              'Cuando termines un dibujo y le saques una foto, aparecerá aquí para que puedas mostrarlo como en un pequeño libro de recuerdos.',
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 16,
