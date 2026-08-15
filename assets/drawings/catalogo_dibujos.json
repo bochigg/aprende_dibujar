@@ -1,0 +1,443 @@
+{
+    "dibujos":  [
+                    {
+                        "id":  "animales_perro",
+                        "nombre":  "Perro",
+                        "categoria":  "animales",
+                        "emoji":  "🐶",
+                        "color":  "#4CAF50",
+                        "dificultad":  "Fácil",
+                        "edadSugerida":  "7-10",
+                        "puntos":  14,
+                        "assetFolder":  "assets/animales/perro_v3",
+                        "pasos":  [
+                                      {
+                                          "guia":  "Dibuja una cabeza redonda grande."
+                                      },
+                                      {
+                                          "guia":  "Agrega las dos orejas caÃ¯Â¿Â½fÃ‚Â­das a los costados."
+                                      },
+                                      {
+                                          "guia":  "Forma el hocico redondeado y las mejillas."
+                                      },
+                                      {
+                                          "guia":  "Marca los ojos grandes y suaves."
+                                      },
+                                      {
+                                          "guia":  "Agrega pupilas, brillos pequeÃ¯Â¿Â½fÃ‚Â±os y cejas."
+                                      },
+                                      {
+                                          "guia":  "Dibuja la nariz, la boca y la lengÃ¯Â¿Â½fÃ‚Â¼ita."
+                                      },
+                                      {
+                                          "guia":  "Suma el pecho, el cuerpo y la pancita."
+                                      },
+                                      {
+                                          "guia":  "Dibuja las patas delanteras y sus patitas."
+                                      },
+                                      {
+                                          "guia":  "Agrega las patas traseras y completa la base."
+                                      },
+                                      {
+                                          "guia":  "Agrega la cola levantada hacia un costado."
+                                      },
+                                      {
+                                          "guia":  "Suma los detalles suaves de la cara y el collar."
+                                      },
+                                      {
+                                          "guia":  "Repasa todo y agrega sombras suaves para terminar."
+                                      }
+                                  ]
+                    },
+                    {
+                        "id":  "animales_gato",
+                        "nombre":  "Gato",
+                        "categoria":  "animales",
+                        "emoji":  "🐱",
+                        "color":  "#009688",
+                        "dificultad":  "Medio",
+                        "edadSugerida":  "7-10",
+                        "puntos":  12,
+                        "assetFolder":  "assets/animales/gato_v3",
+                        "pasos":  [
+                                      {
+                                          "guia":  "Dibuja un ÃƒÂ³valo grande para la cabeza y sus guÃƒÂ­as."
+                                      },
+                                      {
+                                          "guia":  "Agrega dos orejas suaves arriba de la cabeza."
+                                      },
+                                      {
+                                          "guia":  "Dibuja una curva dentro de cada oreja."
+                                      },
+                                      {
+                                          "guia":  "Agrega dos ÃƒÂ³valos grandes para los ojos."
+                                      },
+                                      {
+                                          "guia":  "Suma pupilas oscuras y un brillo en cada ojo."
+                                      },
+                                      {
+                                          "guia":  "Dibuja la nariz y dos mejillas redondeadas."
+                                      },
+                                      {
+                                          "guia":  "Agrega la boca pequeÃƒÂ±a y los bigotes."
+                                      },
+                                      {
+                                          "guia":  "Dibuja el cuerpo sentado debajo de la cabeza."
+                                      },
+                                      {
+                                          "guia":  "Suma las patas delanteras y sus patitas."
+                                      },
+                                      {
+                                          "guia":  "Agrega las patas traseras a los costados."
+                                      },
+                                      {
+                                          "guia":  "Dibuja una cola curva hacia un costado."
+                                      },
+                                      {
+                                          "guia":  "Borra las guÃƒÂ­as y agrega rayas y sombras suaves."
+                                      }
+                                  ]
+                    },
+                    {
+                        "id":  "animales_conejo",
+                        "nombre":  "Conejo",
+                        "categoria":  "animales",
+                        "emoji":  "🐰",
+                        "color":  "#E91E63",
+                        "dificultad":  "Fácil",
+                        "edadSugerida":  "7-10",
+                        "puntos":  12,
+                        "assetFolder":  "assets/animales/conejo_v2",
+                        "pasos":  [
+                                      {
+                                          "guia":  "Dibuja un Ã¯Â¿Â½fÃ‚Â³valo grande para la cabeza."
+                                      },
+                                      {
+                                          "guia":  "Agrega dos orejas largas hacia arriba."
+                                      },
+                                      {
+                                          "guia":  "Dibuja una lÃ¯Â¿Â½fÃ‚Â­nea dentro de cada oreja."
+                                      },
+                                      {
+                                          "guia":  "Agrega dos Ã¯Â¿Â½fÃ‚Â³valos para los ojos."
+                                      },
+                                      {
+                                          "guia":  "Colorea los ojos y deja dos brillos blancos."
+                                      },
+                                      {
+                                          "guia":  "Dibuja la nariz, la boca y dos mejillas."
+                                      },
+                                      {
+                                          "guia":  "Agrega el cuerpo y un Ã¯Â¿Â½fÃ‚Â³valo para la pancita."
+                                      },
+                                      {
+                                          "guia":  "Dibuja dos brazos cortos sobre la pancita."
+                                      },
+                                      {
+                                          "guia":  "Agrega dos pies grandes a los costados."
+                                      },
+                                      {
+                                          "guia":  "Dibuja los deditos y las almohadillas."
+                                      },
+                                      {
+                                          "guia":  "Suma la cola y un pequeÃ¯Â¿Â½fÃ‚Â±o mechÃ¯Â¿Â½fÃ‚Â³n en el pecho."
+                                      },
+                                      {
+                                          "guia":  "Colorea y agrega sombras muy suaves."
+                                      }
+                                  ]
+                    },
+                    {
+                        "id":  "animales_pez",
+                        "nombre":  "Pez",
+                        "categoria":  "animales",
+                        "emoji":  "🐟",
+                        "color":  "#2196F3",
+                        "dificultad":  "Fácil",
+                        "edadSugerida":  "7-10",
+                        "puntos":  12,
+                        "assetFolder":  "assets/animales/pez_v2",
+                        "pasos":  [
+                                      {
+                                          "guia":  "Dibuja un Ã¯Â¿Â½fÃ‚Â³valo grande para el cuerpo."
+                                      },
+                                      {
+                                          "guia":  "Agrega una cola redondeada atrÃ¯Â¿Â½fÃ‚Â¡s."
+                                      },
+                                      {
+                                          "guia":  "Dibuja la aleta de arriba."
+                                      },
+                                      {
+                                          "guia":  "Suma una aleta debajo del cuerpo."
+                                      },
+                                      {
+                                          "guia":  "Agrega un cÃ¯Â¿Â½fÃ‚Â­rculo para el ojo."
+                                      },
+                                      {
+                                          "guia":  "Colorea el ojo y deja dos brillos."
+                                      },
+                                      {
+                                          "guia":  "Dibuja la boca y la lÃ¯Â¿Â½fÃ‚Â­nea de la branquia."
+                                      },
+                                      {
+                                          "guia":  "Agrega una aleta en el costado."
+                                      },
+                                      {
+                                          "guia":  "Dibuja escamas grandes con curvas."
+                                      },
+                                      {
+                                          "guia":  "Suma lÃ¯Â¿Â½fÃ‚Â­neas simples en las aletas."
+                                      },
+                                      {
+                                          "guia":  "Agrega tres burbujas cerca de la boca."
+                                      },
+                                      {
+                                          "guia":  "Colorea y agrega una sombra muy suave."
+                                      }
+                                  ]
+                    },
+                    {
+                        "id":  "animales_tortuga",
+                        "nombre":  "Tortuga",
+                        "categoria":  "animales",
+                        "emoji":  "🐢",
+                        "color":  "#8BC34A",
+                        "dificultad":  "Fácil",
+                        "edadSugerida":  "7-10",
+                        "puntos":  12,
+                        "assetFolder":  "assets/animales/tortuga",
+                        "pasos":  [
+                                      {
+                                          "guia":  "Dibuja un Ã¯Â¿Â½fÃ‚Â³valo grande para el caparazÃ¯Â¿Â½fÃ‚Â³n."
+                                      },
+                                      {
+                                          "guia":  "Agrega otro Ã¯Â¿Â½fÃ‚Â³valo dentro del caparazÃ¯Â¿Â½fÃ‚Â³n."
+                                      },
+                                      {
+                                          "guia":  "Dibuja una cabeza redonda adelante."
+                                      },
+                                      {
+                                          "guia":  "Agrega dos cÃ¯Â¿Â½fÃ‚Â­rculos para los ojos."
+                                      },
+                                      {
+                                          "guia":  "Colorea los ojos y deja dos brillos."
+                                      },
+                                      {
+                                          "guia":  "Dibuja la sonrisa y las mejillas."
+                                      },
+                                      {
+                                          "guia":  "Agrega las dos aletas delanteras."
+                                      },
+                                      {
+                                          "guia":  "Suma las dos aletas traseras."
+                                      },
+                                      {
+                                          "guia":  "Dibuja una colita pequeÃ¯Â¿Â½fÃ‚Â±a."
+                                      },
+                                      {
+                                          "guia":  "Divide el caparazÃ¯Â¿Â½fÃ‚Â³n en formas grandes."
+                                      },
+                                      {
+                                          "guia":  "Agrega dedos y detalles pequeÃ¯Â¿Â½fÃ‚Â±os."
+                                      },
+                                      {
+                                          "guia":  "Colorea y agrega una sombra muy suave."
+                                      }
+                                  ]
+                    },
+                    {
+                        "id":  "animales_leon",
+                        "nombre":  "León",
+                        "categoria":  "animales",
+                        "emoji":  "🦁",
+                        "color":  "#FF9800",
+                        "dificultad":  "Medio",
+                        "edadSugerida":  "7-10",
+                        "puntos":  14,
+                        "assetFolder":  "assets/animales/leon",
+                        "pasos":  [
+                                      {
+                                          "guia":  "Dibuja un cÃ¯Â¿Â½fÃ‚Â­rculo grande para la cabeza."
+                                      },
+                                      {
+                                          "guia":  "Agrega dos orejas redondas."
+                                      },
+                                      {
+                                          "guia":  "Dibuja dos cÃ¯Â¿Â½fÃ‚Â­rculos juntos para el hocico."
+                                      },
+                                      {
+                                          "guia":  "Agrega dos Ã¯Â¿Â½fÃ‚Â³valos para los ojos."
+                                      },
+                                      {
+                                          "guia":  "Completa los ojos, la nariz y la boca."
+                                      },
+                                      {
+                                          "guia":  "Dibuja la melena con curvas grandes."
+                                      },
+                                      {
+                                          "guia":  "Agrega el cuerpo y la pancita."
+                                      },
+                                      {
+                                          "guia":  "Dibuja las dos patas delanteras."
+                                      },
+                                      {
+                                          "guia":  "Suma las patas traseras."
+                                      },
+                                      {
+                                          "guia":  "Agrega la cola con un mechÃ¯Â¿Â½fÃ‚Â³n."
+                                      },
+                                      {
+                                          "guia":  "Dibuja dedos, mejillas y pelo del pecho."
+                                      },
+                                      {
+                                          "guia":  "Colorea y agrega una sombra muy suave."
+                                      }
+                                  ]
+                    },
+                    {
+                        "id":  "animales_elefante",
+                        "nombre":  "Elefante",
+                        "categoria":  "animales",
+                        "emoji":  "🐘",
+                        "color":  "#607D8B",
+                        "dificultad":  "Medio",
+                        "edadSugerida":  "7-10",
+                        "puntos":  14,
+                        "assetFolder":  "assets/animales/elefante",
+                        "pasos":  [
+                                      {
+                                          "guia":  "Dibuja un cÃ¯Â¿Â½fÃ‚Â­rculo grande para la cabeza."
+                                      },
+                                      {
+                                          "guia":  "Agrega dos orejas grandes a los lados."
+                                      },
+                                      {
+                                          "guia":  "Dibuja una trompa larga y curva."
+                                      },
+                                      {
+                                          "guia":  "Agrega dos Ã¯Â¿Â½fÃ‚Â³valos para los ojos."
+                                      },
+                                      {
+                                          "guia":  "Colorea los ojos y deja dos brillos."
+                                      },
+                                      {
+                                          "guia":  "Dibuja los colmillos, la boca y las mejillas."
+                                      },
+                                      {
+                                          "guia":  "Agrega el cuerpo y la pancita."
+                                      },
+                                      {
+                                          "guia":  "Dibuja las dos patas delanteras."
+                                      },
+                                      {
+                                          "guia":  "Suma las patas traseras."
+                                      },
+                                      {
+                                          "guia":  "Agrega la cola con un mechÃ¯Â¿Â½fÃ‚Â³n."
+                                      },
+                                      {
+                                          "guia":  "Dibuja los dedos y lÃ¯Â¿Â½fÃ‚Â­neas en la trompa."
+                                      },
+                                      {
+                                          "guia":  "Colorea y agrega una sombra muy suave."
+                                      }
+                                  ]
+                    },
+                    {
+                        "id":  "animales_dinosaurio",
+                        "nombre":  "Dinosaurio",
+                        "categoria":  "animales",
+                        "emoji":  "🦕",
+                        "color":  "#7CB342",
+                        "dificultad":  "Medio",
+                        "edadSugerida":  "8-10",
+                        "puntos":  18,
+                        "assetFolder":  "assets/animales/dinosaurio",
+                        "pasos":  [
+                                      {
+                                          "guia":  "Dibuja la forma grande y redondeada de la cabeza."
+                                      },
+                                      {
+                                          "guia":  "Agrega el hocico ancho en la parte de abajo."
+                                      },
+                                      {
+                                          "guia":  "Dibuja dos Ã¯Â¿Â½fÃ‚Â³valos grandes para los ojos."
+                                      },
+                                      {
+                                          "guia":  "Completa los ojos, la nariz y la sonrisa."
+                                      },
+                                      {
+                                          "guia":  "Agrega el cuerpo redondo y marca la pancita."
+                                      },
+                                      {
+                                          "guia":  "Dibuja los dos brazos pequeÃ¯Â¿Â½fÃ‚Â±os."
+                                      },
+                                      {
+                                          "guia":  "Suma las dos patas traseras redondeadas."
+                                      },
+                                      {
+                                          "guia":  "Agrega los pies grandes y sus tres dedos."
+                                      },
+                                      {
+                                          "guia":  "Dibuja la cola gruesa y curva."
+                                      },
+                                      {
+                                          "guia":  "Suma las placas pequeÃ¯Â¿Â½fÃ‚Â±as sobre la espalda."
+                                      },
+                                      {
+                                          "guia":  "Agrega las lÃ¯Â¿Â½fÃ‚Â­neas de la pancita y las manchas."
+                                      },
+                                      {
+                                          "guia":  "Repasa el dinosaurio con lÃ¯Â¿Â½fÃ‚Â­neas suaves para terminar."
+                                      }
+                                  ]
+                    },
+                    {
+                        "id":  "vehiculos_auto",
+                        "nombre":  "Auto",
+                        "categoria":  "vehiculos",
+                        "emoji":  "🚗",
+                        "color":  "#2196F3",
+                        "dificultad":  "Fácil",
+                        "edadSugerida":  "7-10",
+                        "puntos":  12,
+                        "assetFolder":  "assets/vehiculos/auto",
+                        "pasos":  [
+                                      { "guia": "Dibuja una forma larga y redondeada para la carrocería." },
+                                      { "guia": "Agrega la cabina redondeada sobre el auto." },
+                                      { "guia": "Dibuja las dos ventanas de la cabina." },
+                                      { "guia": "Agrega dos círculos grandes para las ruedas." },
+                                      { "guia": "Dibuja los centros de las ruedas." },
+                                      { "guia": "Agrega la puerta y su manija." },
+                                      { "guia": "Suma las luces delantera y trasera." },
+                                      { "guia": "Dibuja los paragolpes en ambos extremos." },
+                                      { "guia": "Borra la guía y agrega detalles y sombras suaves." }
+                                  ]
+                    },
+                    {
+                        "id":  "vehiculos_camion",
+                        "nombre":  "Camión",
+                        "categoria":  "vehiculos",
+                        "emoji":  "🚚",
+                        "color":  "#FF9800",
+                        "dificultad":  "Medio",
+                        "edadSugerida":  "8-10",
+                        "puntos":  18,
+                        "assetFolder":  "assets/vehiculos/camion",
+                        "pasos":  [
+                                      { "guia": "Dibuja la caja de carga y la silueta de la cabina." },
+                                      { "guia": "Agrega dos círculos grandes para las ruedas." },
+                                      { "guia": "Dibuja los neumáticos y los centros de las ruedas." },
+                                      { "guia": "Agrega la ventana lateral de la cabina." },
+                                      { "guia": "Dibuja la puerta y su manija." },
+                                      { "guia": "Suma el faro, la parrilla y el paragolpes delantero." },
+                                      { "guia": "Agrega el espejo y el escalón de la cabina." },
+                                      { "guia": "Dibuja la puerta lateral de la caja de carga." },
+                                      { "guia": "Agrega los guardabarros y la luz trasera." },
+                                      { "guia": "Completa los detalles de las ruedas." },
+                                      { "guia": "Suma el tanque y las líneas inferiores de la caja." },
+                                      { "guia": "Agrega sombras suaves para terminar el camión." }
+                                  ]
+                    }
+                ]
+}
