@@ -40,7 +40,7 @@ flutter run
 
 ## Versión
 
-`1.7.0+15`
+`1.8.0+18`
 
 ## Estructura general
 

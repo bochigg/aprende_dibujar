@@ -317,14 +317,16 @@ class _InicioPageState extends State<InicioPage> {
                     emoji: '🏠',
                     nombre: 'Objetos',
                     color: Colors.orange,
-                    onTap: () => Navigator.of(context).push(
-                      MaterialPageRoute<void>(
-                        builder: (_) => const ProximamentePage(
-                          titulo: 'Objetos',
-                          emoji: '🏠',
-                        ),
-                      ),
-                    ),
+                    onTap: () => Navigator.of(context)
+                        .push(
+                          MaterialPageRoute<void>(
+                            builder: (_) => GaleriaDibujosPage(
+                              titulo: 'Objetos',
+                              dibujos: dibujosObjetos,
+                            ),
+                          ),
+                        )
+                        .then((_) => _recargar()),
                   ),
                   Categoria(
                     emoji: '🚀',

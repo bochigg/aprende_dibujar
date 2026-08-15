@@ -15,7 +15,7 @@
                                           "guia":  "Dibuja una cabeza redonda grande."
                                       },
                                       {
-                                          "guia":  "Agrega las dos orejas caÃ¯Â¿Â½fÃ‚Â­das a los costados."
+                                          "guia":  "Agrega las dos orejas caídas a los costados."
                                       },
                                       {
                                           "guia":  "Forma el hocico redondeado y las mejillas."
@@ -24,10 +24,10 @@
                                           "guia":  "Marca los ojos grandes y suaves."
                                       },
                                       {
-                                          "guia":  "Agrega pupilas, brillos pequeÃ¯Â¿Â½fÃ‚Â±os y cejas."
+                                          "guia":  "Agrega pupilas, brillos pequeños y cejas."
                                       },
                                       {
-                                          "guia":  "Dibuja la nariz, la boca y la lengÃ¯Â¿Â½fÃ‚Â¼ita."
+                                          "guia":  "Dibuja la nariz, la boca y la lengüita."
                                       },
                                       {
                                           "guia":  "Suma el pecho, el cuerpo y la pancita."
@@ -61,7 +61,7 @@
                         "assetFolder":  "assets/animales/gato_v3",
                         "pasos":  [
                                       {
-                                          "guia":  "Dibuja un ÃƒÂ³valo grande para la cabeza y sus guÃƒÂ­as."
+                                          "guia":  "Dibuja un óvalo grande para la cabeza y sus guías."
                                       },
                                       {
                                           "guia":  "Agrega dos orejas suaves arriba de la cabeza."
@@ -70,7 +70,7 @@
                                           "guia":  "Dibuja una curva dentro de cada oreja."
                                       },
                                       {
-                                          "guia":  "Agrega dos ÃƒÂ³valos grandes para los ojos."
+                                          "guia":  "Agrega dos óvalos grandes para los ojos."
                                       },
                                       {
                                           "guia":  "Suma pupilas oscuras y un brillo en cada ojo."
@@ -79,7 +79,7 @@
                                           "guia":  "Dibuja la nariz y dos mejillas redondeadas."
                                       },
                                       {
-                                          "guia":  "Agrega la boca pequeÃƒÂ±a y los bigotes."
+                                          "guia":  "Agrega la boca pequeña y los bigotes."
                                       },
                                       {
                                           "guia":  "Dibuja el cuerpo sentado debajo de la cabeza."
@@ -94,7 +94,7 @@
                                           "guia":  "Dibuja una cola curva hacia un costado."
                                       },
                                       {
-                                          "guia":  "Borra las guÃƒÂ­as y agrega rayas y sombras suaves."
+                                          "guia":  "Borra las guías y agrega rayas y sombras suaves."
                                       }
                                   ]
                     },
@@ -110,16 +110,16 @@
                         "assetFolder":  "assets/animales/conejo_v2",
                         "pasos":  [
                                       {
-                                          "guia":  "Dibuja un Ã¯Â¿Â½fÃ‚Â³valo grande para la cabeza."
+                                          "guia":  "Dibuja un óvalo grande para la cabeza."
                                       },
                                       {
                                           "guia":  "Agrega dos orejas largas hacia arriba."
                                       },
                                       {
-                                          "guia":  "Dibuja una lÃ¯Â¿Â½fÃ‚Â­nea dentro de cada oreja."
+                                          "guia":  "Dibuja una línea dentro de cada oreja."
                                       },
                                       {
-                                          "guia":  "Agrega dos Ã¯Â¿Â½fÃ‚Â³valos para los ojos."
+                                          "guia":  "Agrega dos óvalos para los ojos."
                                       },
                                       {
                                           "guia":  "Colorea los ojos y deja dos brillos blancos."
@@ -128,7 +128,7 @@
                                           "guia":  "Dibuja la nariz, la boca y dos mejillas."
                                       },
                                       {
-                                          "guia":  "Agrega el cuerpo y un Ã¯Â¿Â½fÃ‚Â³valo para la pancita."
+                                          "guia":  "Agrega el cuerpo y un óvalo para la pancita."
                                       },
                                       {
                                           "guia":  "Dibuja dos brazos cortos sobre la pancita."
@@ -140,7 +140,7 @@
                                           "guia":  "Dibuja los deditos y las almohadillas."
                                       },
                                       {
-                                          "guia":  "Suma la cola y un pequeÃ¯Â¿Â½fÃ‚Â±o mechÃ¯Â¿Â½fÃ‚Â³n en el pecho."
+                                          "guia":  "Suma la cola y un pequeño mechón en el pecho."
                                       },
                                       {
                                           "guia":  "Colorea y agrega sombras muy suaves."
@@ -159,10 +159,10 @@
                         "assetFolder":  "assets/animales/pez_v2",
                         "pasos":  [
                                       {
-                                          "guia":  "Dibuja un Ã¯Â¿Â½fÃ‚Â³valo grande para el cuerpo."
+                                          "guia":  "Dibuja un óvalo grande para el cuerpo."
                                       },
                                       {
-                                          "guia":  "Agrega una cola redondeada atrÃ¯Â¿Â½fÃ‚Â¡s."
+                                          "guia":  "Agrega una cola redondeada atrás."
                                       },
                                       {
                                           "guia":  "Dibuja la aleta de arriba."
@@ -171,13 +171,13 @@
                                           "guia":  "Suma una aleta debajo del cuerpo."
                                       },
                                       {
-                                          "guia":  "Agrega un cÃ¯Â¿Â½fÃ‚Â­rculo para el ojo."
+                                          "guia":  "Agrega un círculo para el ojo."
                                       },
                                       {
                                           "guia":  "Colorea el ojo y deja dos brillos."
                                       },
                                       {
-                                          "guia":  "Dibuja la boca y la lÃ¯Â¿Â½fÃ‚Â­nea de la branquia."
+                                          "guia":  "Dibuja la boca y la línea de la branquia."
                                       },
                                       {
                                           "guia":  "Agrega una aleta en el costado."
@@ -186,7 +186,7 @@
                                           "guia":  "Dibuja escamas grandes con curvas."
                                       },
                                       {
-                                          "guia":  "Suma lÃ¯Â¿Â½fÃ‚Â­neas simples en las aletas."
+                                          "guia":  "Suma líneas simples en las aletas."
                                       },
                                       {
                                           "guia":  "Agrega tres burbujas cerca de la boca."
@@ -208,16 +208,16 @@
                         "assetFolder":  "assets/animales/tortuga",
                         "pasos":  [
                                       {
-                                          "guia":  "Dibuja un Ã¯Â¿Â½fÃ‚Â³valo grande para el caparazÃ¯Â¿Â½fÃ‚Â³n."
+                                          "guia":  "Dibuja un óvalo grande para el caparazón."
                                       },
                                       {
-                                          "guia":  "Agrega otro Ã¯Â¿Â½fÃ‚Â³valo dentro del caparazÃ¯Â¿Â½fÃ‚Â³n."
+                                          "guia":  "Agrega otro óvalo dentro del caparazón."
                                       },
                                       {
                                           "guia":  "Dibuja una cabeza redonda adelante."
                                       },
                                       {
-                                          "guia":  "Agrega dos cÃ¯Â¿Â½fÃ‚Â­rculos para los ojos."
+                                          "guia":  "Agrega dos círculos para los ojos."
                                       },
                                       {
                                           "guia":  "Colorea los ojos y deja dos brillos."
@@ -232,13 +232,13 @@
                                           "guia":  "Suma las dos aletas traseras."
                                       },
                                       {
-                                          "guia":  "Dibuja una colita pequeÃ¯Â¿Â½fÃ‚Â±a."
+                                          "guia":  "Dibuja una colita pequeña."
                                       },
                                       {
-                                          "guia":  "Divide el caparazÃ¯Â¿Â½fÃ‚Â³n en formas grandes."
+                                          "guia":  "Divide el caparazón en formas grandes."
                                       },
                                       {
-                                          "guia":  "Agrega dedos y detalles pequeÃ¯Â¿Â½fÃ‚Â±os."
+                                          "guia":  "Agrega dedos y detalles pequeños."
                                       },
                                       {
                                           "guia":  "Colorea y agrega una sombra muy suave."
@@ -257,16 +257,16 @@
                         "assetFolder":  "assets/animales/leon",
                         "pasos":  [
                                       {
-                                          "guia":  "Dibuja un cÃ¯Â¿Â½fÃ‚Â­rculo grande para la cabeza."
+                                          "guia":  "Dibuja un círculo grande para la cabeza."
                                       },
                                       {
                                           "guia":  "Agrega dos orejas redondas."
                                       },
                                       {
-                                          "guia":  "Dibuja dos cÃ¯Â¿Â½fÃ‚Â­rculos juntos para el hocico."
+                                          "guia":  "Dibuja dos círculos juntos para el hocico."
                                       },
                                       {
-                                          "guia":  "Agrega dos Ã¯Â¿Â½fÃ‚Â³valos para los ojos."
+                                          "guia":  "Agrega dos óvalos para los ojos."
                                       },
                                       {
                                           "guia":  "Completa los ojos, la nariz y la boca."
@@ -284,7 +284,7 @@
                                           "guia":  "Suma las patas traseras."
                                       },
                                       {
-                                          "guia":  "Agrega la cola con un mechÃ¯Â¿Â½fÃ‚Â³n."
+                                          "guia":  "Agrega la cola con un mechón."
                                       },
                                       {
                                           "guia":  "Dibuja dedos, mejillas y pelo del pecho."
@@ -306,7 +306,7 @@
                         "assetFolder":  "assets/animales/elefante",
                         "pasos":  [
                                       {
-                                          "guia":  "Dibuja un cÃ¯Â¿Â½fÃ‚Â­rculo grande para la cabeza."
+                                          "guia":  "Dibuja un círculo grande para la cabeza."
                                       },
                                       {
                                           "guia":  "Agrega dos orejas grandes a los lados."
@@ -315,7 +315,7 @@
                                           "guia":  "Dibuja una trompa larga y curva."
                                       },
                                       {
-                                          "guia":  "Agrega dos Ã¯Â¿Â½fÃ‚Â³valos para los ojos."
+                                          "guia":  "Agrega dos óvalos para los ojos."
                                       },
                                       {
                                           "guia":  "Colorea los ojos y deja dos brillos."
@@ -333,10 +333,10 @@
                                           "guia":  "Suma las patas traseras."
                                       },
                                       {
-                                          "guia":  "Agrega la cola con un mechÃ¯Â¿Â½fÃ‚Â³n."
+                                          "guia":  "Agrega la cola con un mechón."
                                       },
                                       {
-                                          "guia":  "Dibuja los dedos y lÃ¯Â¿Â½fÃ‚Â­neas en la trompa."
+                                          "guia":  "Dibuja los dedos y líneas en la trompa."
                                       },
                                       {
                                           "guia":  "Colorea y agrega una sombra muy suave."
@@ -361,7 +361,7 @@
                                           "guia":  "Agrega el hocico ancho en la parte de abajo."
                                       },
                                       {
-                                          "guia":  "Dibuja dos Ã¯Â¿Â½fÃ‚Â³valos grandes para los ojos."
+                                          "guia":  "Dibuja dos óvalos grandes para los ojos."
                                       },
                                       {
                                           "guia":  "Completa los ojos, la nariz y la sonrisa."
@@ -370,7 +370,7 @@
                                           "guia":  "Agrega el cuerpo redondo y marca la pancita."
                                       },
                                       {
-                                          "guia":  "Dibuja los dos brazos pequeÃ¯Â¿Â½fÃ‚Â±os."
+                                          "guia":  "Dibuja los dos brazos pequeños."
                                       },
                                       {
                                           "guia":  "Suma las dos patas traseras redondeadas."
@@ -382,14 +382,40 @@
                                           "guia":  "Dibuja la cola gruesa y curva."
                                       },
                                       {
-                                          "guia":  "Suma las placas pequeÃ¯Â¿Â½fÃ‚Â±as sobre la espalda."
+                                          "guia":  "Suma las placas pequeñas sobre la espalda."
                                       },
                                       {
-                                          "guia":  "Agrega las lÃ¯Â¿Â½fÃ‚Â­neas de la pancita y las manchas."
+                                          "guia":  "Agrega las líneas de la pancita y las manchas."
                                       },
                                       {
-                                          "guia":  "Repasa el dinosaurio con lÃ¯Â¿Â½fÃ‚Â­neas suaves para terminar."
+                                          "guia":  "Repasa el dinosaurio con líneas suaves para terminar."
                                       }
+                                  ]
+                    },
+                    {
+                        "id":  "objetos_tuntunsahur",
+                        "nombre":  "TunTunSahur",
+                        "categoria":  "objetos",
+                        "emoji":  "🪵",
+                        "color":  "#8D6E63",
+                        "dificultad":  "Medio",
+                        "edadSugerida":  "8-10",
+                        "puntos":  18,
+                        "assetFolder":  "assets/objetos/tuntunsahur",
+                        "pasos":  [
+                                      { "guia": "Dibuja un rectángulo alto con las puntas redondeadas y marca guías suaves." },
+                                      { "guia": "Agrega dos óvalos grandes para los ojos." },
+                                      { "guia": "Dibuja las pupilas y deja un brillo en cada ojo." },
+                                      { "guia": "Suma las cejas curvas y una nariz redondeada." },
+                                      { "guia": "Agrega una sonrisa grande y amistosa." },
+                                      { "guia": "Dibuja el brazo y la mano del lado izquierdo." },
+                                      { "guia": "Suma el otro brazo y su mano." },
+                                      { "guia": "Agrega dos piernas simples debajo del cuerpo." },
+                                      { "guia": "Dibuja los dos pies redondeados." },
+                                      { "guia": "Suma el bate inclinado junto a una mano." },
+                                      { "guia": "Borra las guías y repasa los contornos principales." },
+                                      { "guia": "Agrega líneas suaves para mostrar la textura de madera." },
+                                      { "guia": "Completa el dibujo con sombras suaves." }
                                   ]
                     },
                     {
@@ -441,3 +467,7 @@
                     }
                 ]
 }
+
+
+
+

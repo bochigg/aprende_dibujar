@@ -27,6 +27,7 @@ class _TarjetaDibujoState extends State<TarjetaDibujo> {
   }
 
   void _recargar() {
+    if (!mounted) return;
     setState(() {
       _progresoFuture = _service.obtener(widget.dibujo.id);
     });

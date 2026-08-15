@@ -66,21 +66,24 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Dibujemos un gato'), findsOneWidget);
-    expect(find.text('Paso 1 de 10'), findsOneWidget);
-    expect(find.text('Dibuja una cabeza redondeada y suave.'), findsOneWidget);
+    expect(find.text('Paso 1 de 12'), findsOneWidget);
+    expect(
+      find.text('Dibuja un óvalo grande para la cabeza y sus guías.'),
+      findsOneWidget,
+    );
 
-    for (var i = 0; i < 9; i++) {
+    for (var i = 0; i < 11; i++) {
       await tester.tap(find.text('Siguiente'));
       await tester.pumpAndSettle();
     }
 
-    expect(find.text('Paso 10 de 10'), findsOneWidget);
+    expect(find.text('Paso 12 de 12'), findsOneWidget);
     expect(find.text('Inicio'), findsOneWidget);
     expect(find.text('Finalizar'), findsOneWidget);
 
     await tester.tap(find.text('Inicio'));
     await tester.pumpAndSettle();
-    expect(find.text('Paso 1 de 10'), findsOneWidget);
+    expect(find.text('Paso 1 de 12'), findsOneWidget);
   });
 
   testWidgets('la leccion se adapta a tablet', (tester) async {
@@ -121,13 +124,14 @@ void main() {
     await tester.scrollUntilVisible(
       find.text('Objetos'),
       300,
-      scrollable: find.byType(Scrollable),
+      scrollable: find.byType(Scrollable).first,
     );
     await tester.ensureVisible(find.text('Objetos'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Objetos'));
     await tester.pumpAndSettle();
-    expect(find.text('Próximamente'), findsOneWidget);
+    expect(find.text('TunTunSahur'), findsOneWidget);
+    expect(find.textContaining('Medio'), findsOneWidget);
   });
 
   testWidgets('muestra dibujo finalizado y permite rehacer', (tester) async {
@@ -152,7 +156,7 @@ void main() {
     await tester.tap(find.text('Rehacer el dibujo'));
     await tester.pumpAndSettle();
     expect(find.text('Dibujemos un gato'), findsOneWidget);
-    expect(find.text('Paso 1 de 10'), findsOneWidget);
+    expect(find.text('Paso 1 de 12'), findsOneWidget);
 
     await tester.pageBack();
     await tester.pumpAndSettle();
@@ -162,5 +166,29 @@ void main() {
     await tester.tap(find.text('Animales'));
     await tester.pumpAndSettle();
     expect(find.textContaining('Finalizado 100%'), findsOneWidget);
+  });
+
+  testWidgets('finalizar sin foto vuelve al inicio sin actualizar un widget desmontado', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({
+      'usuario.nombre': 'Usuario',
+      'progreso.animales_gato.ultimoPaso': 11,
+    });
+
+    await tester.pumpWidget(const AprendeADibujarApp());
+    await tester.tap(find.text('Animales'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Gato'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Paso 12 de 12'), findsOneWidget);
+    await tester.tap(find.text('Finalizar'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Finalizar sin foto'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('¿Qué querés dibujar?'), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 }
