@@ -72,7 +72,8 @@ class ProgresoDibujoService {
     final carpeta = Directory('${documentos.path}/dibujos');
     await carpeta.create(recursive: true);
 
-    final destino = File('${carpeta.path}/${dibujo.id}.jpg');
+    final marcaTiempo = DateTime.now().microsecondsSinceEpoch;
+    final destino = File('${carpeta.path}/${dibujo.id}_$marcaTiempo.jpg');
     await File(foto.path).copy(destino.path);
     return destino.path;
   }

@@ -73,6 +73,9 @@ class CatalogoDibujos {
       dificultad: json['dificultad'] as String,
       edadSugerida: json['edadSugerida'] as String,
       puntos: json['puntos'] as int,
+      animationType: AnimationType.fromCatalog(
+        json['animationType'] as String?,
+      ),
       assetFolder: json['assetFolder'] as String?,
       pasos: pasos,
     );

@@ -16,7 +16,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 1.8.0+18
+version: 1.11.2+29
 
 environment:
   sdk: ^3.13.0
@@ -37,6 +37,8 @@ dependencies:
   image_picker: ^1.2.0
   path_provider: ^2.1.5
   shared_preferences: ^2.5.3
+  image: ^4.9.1
+  image_background_remover: ^2.0.1
 
 dev_dependencies:
   flutter_test:
@@ -65,17 +67,24 @@ flutter:
     - assets/animales/perro_v3/
     - assets/animales/gato_v3/
     - assets/icon/app_icon.png
-    - assets/animales/conejo/
     - assets/animales/conejo_v2/
-    - assets/animales/pez/
     - assets/animales/pez_v2/
     - assets/animales/tortuga/
     - assets/animales/leon/
     - assets/animales/elefante/
     - assets/animales/dinosaurio/
+    - assets/animales/jirafa/
     - assets/vehiculos/auto/
     - assets/vehiculos/camion/
+    - assets/vehiculos/tractor/
     - assets/objetos/tuntunsahur/
+    - assets/objetos/jarron_flor/
+    - assets/objetos/pc_escritorio/
+    - assets/objetos/globo_aerostatico/
+    - assets/objetos/bicicleta/
+    - assets/espacio/cohete/
+    - assets/espacio/luna/
+    - assets/espacio/saturno/
 
   # To add assets to your application, add an assets section, like this:
   # assets:

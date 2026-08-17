@@ -7,7 +7,7 @@ Comando: cmd.exe /d /s /c C:\flutter\bin\flutter.BAT analyze
 Código de salida: 0
 
 Analyzing aprende_dibujar...                                    
-No issues found! (ran in 1.3s)
+No issues found! (ran in 1.7s)
 ```
 
 ## Problemas detectados por Flutter Test
@@ -22,18 +22,22 @@ Código de salida: 0
 00:01 +1: la pantalla principal muestra el nivel de progreso
 00:01 +2: la leccion funciona en celular y permite volver al inicio
 00:01 +3: la leccion se adapta a tablet
-00:02 +4: muestra los vehiculos disponibles
+00:01 +4: muestra los vehiculos disponibles
 00:02 +5: muestra dibujo finalizado y permite rehacer
-00:02 +6: finalizar sin foto vuelve al inicio sin actualizar un widget desmontado
-00:02 +7: (tearDownAll)
-00:02 +7: All tests passed!
+00:02 +6: el catálogo define animaciones extensibles
+00:02 +7: una creación conserva sus metadatos al persistirse
+00:02 +8: el procesador separa el dibujo de la mesa y la hoja
+00:02 +9: finalizar sin foto vuelve al inicio sin actualizar un widget desmontado
+00:02 +10: muestra los objetos disponibles y permite abrir jarron con flor
+00:03 +11: (tearDownAll)
+00:03 +11: All tests passed!
 ```
 
 ## Hallazgos de la IA
 
 ### Resumen ejecutivo
 
-La IA informó 6 hallazgo(s) único(s): 0 crítico(s), 2 alto(s), 3 medio(s) y 1 bajo(s). Revisá la evidencia de cada uno antes de modificar el código.
+La IA informó 8 hallazgo(s) único(s): 0 crítico(s), 3 alto(s), 3 medio(s) y 2 bajo(s). Revisá la evidencia de cada uno antes de modificar el código.
 
 ### Problemas críticos
 
@@ -41,73 +45,90 @@ Sin hallazgos demostrables.
 
 ### Problemas altos
 
-#### lib/services/progreso_dibujo_service.dart — ProgresoDibujoService.marcarCompletadoConFoto
+#### lib/services/creaciones_service.dart — CreacionesService._migrarFotosAnteriores
 - **Severidad:** alta
 - **Área:** persistencia y estado
-- **Descripción:** El método completar() siempre escribe ultimoPaso en totalPasos-1, pero en modo rehacer la lección no avanza pasos, por lo que marcarCompletadoConFoto persiste un ultimoPaso inconsistente con el progreso real del usuario.
-- **Escenario real de fallo:** Un usuario completa un dibujo, toma foto y se marca completado; luego vuelve a rehacer y la app persiste ultimoPaso=totalPasos-1 aunque el usuario no haya navegado hasta el último paso, corrompiendo el estado de progreso.
-- **Evidencia concreta:** marcarCompletadoConFoto llama a completar() que ejecuta prefs.setInt(_pasoKey(dibujo.id), dibujo.totalPasos - 1) sin considerar el paso actual ni el modoRehacer.
-- **Recomendación:** Persistir el ultimoPaso actual del widget en lugar de forzar totalPasos-1, o no escribir ultimoPaso cuando modoRehacer es true.
+- **Descripción:** La migración lee las fotos guardadas con la clave progreso.<dibujoId>.fotoPath, pero ProgresoDibujoService.completar nunca escribe esa clave cuando se completa con foto.
+- **Escenario real de fallo:** Un usuario que completa un dibujo con foto en versiones anteriores y luego actualiza no ve su foto migrada al álbum, perdiéndose el historial de creaciones.
+- **Evidencia concreta:** ProgresoDibujoService.completar escribe _pasoKey, _completadoKey y _fotoKey, pero marcarCompletadoConFoto llama a completar(dibujo, fotoPath: fotoPath) y la migración busca prefs.getString('progreso.${dibujo.id}.fotoPath') que nunca se persiste.
+- **Recomendación:** Persistir explícitamente la fotoPath en completar o en marcarCompletadoConFoto usando _fotoKey antes de que la migración intente leerla.
+
+#### lib/pages/terminar_dibujo_page.dart — TerminarDibujoPage.completar (conFoto: false)
+- **Severidad:** alta
+- **Área:** navegación y ciclo de vida
+- **Descripción:** Al finalizar sin foto se ejecuta popUntil(route.isFirst) sin marcar el dibujo como completado, por lo que el progreso y los puntos no se actualizan.
+- **Escenario real de fallo:** Un usuario pulsa Finalizar sin foto, vuelve al inicio y la tarjeta del dibujo sigue mostrando el último paso en lugar de reflejar que se completó la lección.
+- **Evidencia concreta:** completar(conFoto: false) solo navega con popUntil y no llama a _service.completar ni a marcarCompletadoConFoto, a diferencia de la rama conFoto que sí persiste el progreso.
+- **Recomendación:** Llamar a _service.completar(dibujo) en la rama sin foto para registrar el progreso del último paso y mantener la coherencia con la UI.
 
 #### lib/services/progreso_global_service.dart — ProgresoGlobalService.obtenerResumen
 - **Severidad:** alta
 - **Área:** persistencia y estado
-- **Descripción:** El cálculo de puntosParaSiguienteNivel usa nivel.$5 - puntos, pero para el nivel máximo Diamante (maximo 999999) retorna 0, mientras que la UI muestra 'Nivel máximo alcanzado' solo cuando puntosParaSiguienteNivel==0, lo que es correcto, pero el nivel Diamante nunca se alcanza porque el rango es [200, 999999) y no hay forma de distinguirlo de Platino.
-- **Escenario real de fallo:** Un usuario con 200+ puntos ve siempre el nivel Platino con '0 puntos para el siguiente nivel' en lugar de 'Nivel máximo alcanzado', porque el primerWhere encuentra Platino [120,200) antes que Diamante [200,999999).
-- **Evidencia concreta:** Los niveles están ordenados [Bronce,Plata,Oro,Platino,Diamante] y firstWhere busca puntos>=n.$4 && puntos<n.$5; con 200 puntos coincide Platino [120,200) antes que Diamante [200,999999).
-- **Recomendación:** Verificar el orden de los niveles o ajustar la lógica para que Diamante sea alcanzable y muestre correctamente 'Nivel máximo alcanzado'.
+- **Descripción:** El cálculo de puntosParaSiguienteNivel usa nivel.$5 - puntos, pero puntosNivelSiguiente se asigna a nivel.$4 (el mínimo del nivel actual) en lugar del mínimo del siguiente nivel.
+- **Escenario real de fallo:** Un usuario en nivel Plata (30-60 pts) con 45 puntos ve '15 puntos para el siguiente nivel' en lugar de '15 puntos para Oro', mostrando información de progreso inconsistente.
+- **Evidencia concreta:** puntosNivelSiguiente = nivel.$5 == 999999 ? nivel.$4 : nivel.$5 asigna el mínimo del nivel actual (30) en lugar del mínimo del siguiente nivel (60), y la UI muestra puntosParaSiguienteNivel que sí es correcto pero el campo puntosNivelSiguiente es confuso.
+- **Recomendación:** Asignar puntosNivelSiguiente al mínimo del siguiente nivel (nivel.$5 cuando no es máximo) para mantener coherencia semántica con el nombre del campo.
 
 ### Problemas medios
 
-#### lib/services/progreso_dibujo_service.dart — ProgresoDibujoService.tomarFoto
+#### lib/services/creaciones_service.dart — CreacionesService.obtenerTodas
 - **Severidad:** media
 - **Área:** persistencia y estado
-- **Descripción:** tomarFoto copia la foto al directorio de documentos pero nunca elimina la imagen temporal original del picker, dejando archivos huérfanos en caché.
-- **Escenario real de fallo:** Cada vez que un usuario toma una foto, el archivo temporal creado por ImagePicker permanece en el caché del dispositivo, consumiendo espacio con el tiempo.
-- **Evidencia concreta:** tomarFoto llama a picker.pickImage() que crea un archivo temporal, luego lo copia con File(foto.path).copy(destino.path) pero nunca elimina foto.path.
-- **Recomendación:** Eliminar el archivo temporal original después de copiarlo con await File(foto.path).delete().
+- **Descripción:** obtenerTodas filtra creaciones cuyo archivo original no existe, pero no verifica ni limpia la ruta procesada, dejando metadatos huéfanos tras restablecer.
+- **Escenario real de fallo:** Después de restablecer la app, las creaciones migradas con imageProcessedPath apuntan a archivos borrados, y al abrirse se muestra una imagen rota o se reprocesa innecesariamente.
+- **Evidencia concreta:** obtenerTodas filtra por File(creacion.imageOriginalPath).existsSync() pero no valida imageProcessedPath, y RestablecerAppService borra la carpeta dibujos sin limpiar SharedPreferences de creaciones.
+- **Recomendación:** Limpiar imageProcessedPath en obtenerTodas cuando el archivo no exista, o borrar la clave de creaciones durante restablecerTodo.
 
-#### lib/pages/terminar_dibujo_page.dart — TerminarDibujoPageState.completar
+#### lib/pages/terminar_dibujo_page.dart — TerminarDibujoPage.completar (cierre de sesión)
 - **Severidad:** media
 - **Área:** navegación y ciclo de vida
-- **Descripción:** Cuando conFoto es false, completar() navega con popUntil(route.isFirst) sin marcar el dibujo como completado, pero el usuario visto en la galería sigue mostrando 'Finalizado 100%' si ya estaba completado, creando inconsistencia visual.
-- **Escenario real de fallo:** Un usuario que ya completó un dibujo anteriormente vuelve a entrar, toma la lección hasta el final y elige 'Finalizar sin foto'; la app vuelve al inicio pero el estado persistido no cambia, lo cual es correcto, pero si el dibujo no estaba completado el usuario pierde el progreso de últimoPaso.
-- **Evidencia concreta:** completar(conFoto:false) solo hace popUntil sin llamar a _service.completar() ni guardarPaso(), por lo que si el usuario llegó al último paso sin haberlo guardado, ese progreso se pierde.
-- **Recomendación:** Guardar el último paso alcanzado antes de navegar, incluso cuando no se toma foto.
+- **Descripción:** Si el usuario cancela la toma de foto (originalPath == null) se retorna sin avisar, dejando la UI en estado guardando bloqueado visualmente.
+- **Escenario real de fallo:** El usuario pulsa Tomar foto, la cámara se abre y lo cancela, la pantalla queda conglazada con el indicador de guardado activo y sin retroalimentación.
+- **Evidencia concreta:** completar establece guardando = true al inicio, pero cuando tomarFoto devuelve null se hace setState(() => guardando = false) solo dentro del while, y el return temprano no restablece guardando en todos los caminos.
+- **Recomendación:** Restablecer guardando = false en el return temprano cuando originalPath es null, o mover el setState de guardando al final de cada rama de salida.
 
-#### lib/services/progreso_dibujo_service.dart — ProgresoDibujoService.reiniciar
+#### lib/data/catalogo_dibujos.dart — CatalogoDibujos._parseDibujo
 - **Severidad:** media
-- **Área:** persistencia y estado
-- **Descripción:** El método reiniciar() solo borra ultimoPaso y completado, pero no elimina la fotoPath persistida, dejando una referencia a un archivo que puede haber sido borrado por restablecerTodo().
-- **Escenario real de fallo:** Después de restablecer la app, las fotos se borran del disco pero las claves fotoPath permanecen en SharedPreferences; al cargar progreso, la app intenta mostrar una foto inexistente.
-- **Evidencia concreta:** reiniciar() ejecuta setInt y setBool pero no remove(_fotoKey(dibujoId)), y restablecerTodo() borra archivos pero clear() de SharedPreferences sí los elimina, sin embargo reiniciar() no es llamado por restablecerTodo().
-- **Recomendación:** Eliminar también la clave fotoPath en reiniciar() para mantener consistencia.
+- **Área:** catálogo y recursos gráficos
+- **Descripción:** El catálogo declara 13 dibujos pero el assetFolder de 'animales_perro' apunta a assets/animales/perro_v3, que no está en el inventario real de assets.
+- **Escenario real de fallo:** Al abrir la lección del perro, Image.asset falla con AssetManifestException porque la carpeta perro_v3 no existe en los assets declarados.
+- **Evidencia concreta:** El JSON define assetFolder assets/animales/perro_v3 pero el inventario de assets y pubspec.yaml solo incluyen assets/animales/conejo, conejo_v2, gato_v3, pez, pez_v2, tortuga, leon, elefante, dinosaurio.
+- **Recomendación:** Verificar si perro_v3 existe físicamente; si no, corregir el assetFolder en el JSON o agregar la carpeta faltante a pubspec.yaml y al inventario.
 
 ### Problemas bajos
 
-#### lib/pages/leccion_dibujo_page.dart — _LeccionDibujoPageState.cambiarPaso
+#### lib/pages/contorno_dibujo_page.dart — ContornoDibujoPage._save
+- **Severidad:** baja
+- **Área:** navegación y ciclo de vida
+- **Descripción:** Al guardar el contorno, si la imagen tiene menos de 3 puntos el botón está deshabilitado, pero no hay validación de que el polígono sea convexo o no se auto-intersecte.
+- **Escenario real de fallo:** Un usuario traza un polígono auto-intersectado y el recorte produce un área inesperada, recortando partes del dibujo que no deseaba conservar.
+- **Evidencia concreta:** El clipPath se construye con lineTo secuencial sin validar auto-intersección, y canvas.clipPath aplica el polígono tal cual, lo que puede producir recortes inesperados.
+- **Recomendación:** Considerar validar o simplificar el polígono antes de aplicar el recorte, o documentar el comportamiento esperado al usuario.
+
+#### lib/services/progreso_dibujo_service.dart — ProgresoDibujoService.guardarPaso
 - **Severidad:** baja
 - **Área:** persistencia y estado
-- **Descripción:** cambiarPaso no clampea el paso resultante, permitiendo valores negativos o mayores al total si se llama con diferencias inesperadas.
-- **Escenario real de fallo:** Si cambiarPaso se llama con diferencia negativa cuando pasoActual es 0, pasoActual se vuelve -1, causando un RangeError al acceder a dibujo.pasos[-1] en el siguiente build.
-- **Evidencia concreta:** cambiarPaso ejecuta setState(() => pasoActual = nuevoPaso) sin validar límites, aunque los botones deshabilitan onAnterior cuando esPrimero.
-- **Recomendación:** Clampear pasoActual entre 0 y dibujo.totalPasos-1 antes de setState y guardar.
+- **Descripción:** guardarPaso no valida que el paso esté dentro del rango permitido, permitiendo valores negativos o mayores al total de pasos.
+- **Escenario real de fallo:** Si cambiarPaso se llama con un valor que excede totalPasos, el progreso persistido es inconsistente y al recargar la lección se accede a un índice fuera de rango.
+- **Evidencia concreta:** cambiarPaso en LeccionDibujoPage suma diferencia a pasoActual sin clamp, y guardarPaso persiste el valor directamente sin validación.
+- **Recomendación:** Aplicar clamp(0, dibujo.totalPasos - 1) en cambiarPaso antes de persistir, o validar en guardarPaso.
 
 ### Persistencia y estado
 
-- `lib/services/progreso_dibujo_service.dart` — ProgresoDibujoService.marcarCompletadoConFoto (alta)
+- `lib/services/creaciones_service.dart` — CreacionesService._migrarFotosAnteriores (alta)
 - `lib/services/progreso_global_service.dart` — ProgresoGlobalService.obtenerResumen (alta)
-- `lib/services/progreso_dibujo_service.dart` — ProgresoDibujoService.tomarFoto (media)
-- `lib/services/progreso_dibujo_service.dart` — ProgresoDibujoService.reiniciar (media)
-- `lib/pages/leccion_dibujo_page.dart` — _LeccionDibujoPageState.cambiarPaso (baja)
+- `lib/services/creaciones_service.dart` — CreacionesService.obtenerTodas (media)
+- `lib/services/progreso_dibujo_service.dart` — ProgresoDibujoService.guardarPaso (baja)
 
 ### Navegación y lifecycle
 
-- `lib/pages/terminar_dibujo_page.dart` — TerminarDibujoPageState.completar (media)
+- `lib/pages/terminar_dibujo_page.dart` — TerminarDibujoPage.completar (conFoto: false) (alta)
+- `lib/pages/terminar_dibujo_page.dart` — TerminarDibujoPage.completar (cierre de sesión) (media)
+- `lib/pages/contorno_dibujo_page.dart` — ContornoDibujoPage._save (baja)
 
 ### Catálogo y assets
 
-Sin hallazgos demostrables.
+- `lib/data/catalogo_dibujos.dart` — CatalogoDibujos._parseDibujo (media)
 
 ### Android
 
@@ -123,31 +144,31 @@ Sin hallazgos demostrables.
 
 ### Posibles falsos positivos
 
-- El cálculo de niveles en ProgresoGlobalService podría ser intencional: el test 'la pantalla principal muestra el nivel de progreso' verifica Plata con 30 puntos, lo que confirma el comportamiento esperado para niveles intermedios.
-- El método reiniciar() no es llamado directamente desde la UI; restablecerTodo() usa SharedPreferences.clear() que elimina todas las claves incluyendo fotoPath, por lo que la inconsistencia de fotoPath podría no ser alcanzable en producción.
+- La coherencia de puntosNivelSiguiente podría ser intencional si el campo se usa solo para cálculos internos y no se muestra directamente al usuario.
+- El posible faltante de perro_v3 podría resolverse si la carpeta existe físicamente pero no fue incluida en el inventario de assets proporcionado.
 
 ### Prioridad recomendada
 
-1. Corregir el cálculo de niveles en ProgresoGlobalService para que Diamante sea alcanzable y muestre correctamente 'Nivel máximo alcanzado'.
-2. Persistir el último paso alcanzado en TerminarDibujoPage.completar antes de navegar, incluso sin foto.
-3. Eliminar el archivo temporal de ImagePicker después de copiarlo en tomarFoto.
-4. Clampear pasoActual en cambiarPaso para prevenir accesos fuera de rango.
-5. Eliminar fotoPath en reiniciar() para mantener consistencia entre progreso y archivos.
+1. Persistir fotoPath en completar/marcarCompletadoConFoto para que la migración de fotos funcione correctamente.
+2. Marcar el dibujo como completado en la rama sin foto de TerminarDibujoPage para mantener coherencia de progreso.
+3. Corregir el cálculo de puntosNivelSiguiente en ProgresoGlobalService para reflejar el mínimo del siguiente nivel.
+4. Verificar y corregir el assetFolder perro_v3 en el catálogo o agregar la carpeta faltante.
+5. Limpiar imageProcessedPath huéfano en obtenerTodas o durante restablecerTodo.
 
 ## Datos técnicos
 
-- Fecha: 2026-08-15 15:30:13 -0300
+- Fecha: 2026-08-17 12:55:47 -0300
 - Modelo solicitado: `poolside/laguna-s-2.1:free`
 - Modelo informado por OpenRouter: `poolside/laguna-s-2.1:free`
 - Formato de respuesta de la IA: `herramienta estructurada`
 - Cantidad de requests a OpenRouter: 1
-- Archivos enviados: 38
-- Assets inventariados: 149
-- Tokens de entrada: 33068
-- Tokens de salida: 1984
-- Tokens totales: 35052
-- Duración de la request: 38.3 segundos
-- Duración total: 49.4 segundos
+- Archivos enviados: 45
+- Assets inventariados: 172
+- Tokens de entrada: 50568
+- Tokens de salida: 2311
+- Tokens totales: 52879
+- Duración de la request: 64.1 segundos
+- Duración total: 77.0 segundos
 - Versión de Flutter:
 
 ```text
@@ -155,8 +176,8 @@ Comando: cmd.exe /d /s /c C:\flutter\bin\flutter.BAT --version
 Código de salida: 0
 
 Flutter 3.47.0 • channel stable • https://github.com/flutter/flutter.git
-Framework • revision 4cf2416426 (4 days ago) • 2026-08-11 11:53:49 -0700
-Engine • hash 59d54a2b2896a6bbf356c94b7fac7b9e235bdacd (revision 5f77625673) (4 days ago) • 2026-08-11 16:38:36.000Z
+Framework • revision 4cf2416426 (6 days ago) • 2026-08-11 11:53:49 -0700
+Engine • hash 59d54a2b2896a6bbf356c94b7fac7b9e235bdacd (revision 5f77625673) (5 days ago) • 2026-08-11 16:38:36.000Z
 Tools • Dart 3.13.0 • DevTools 2.60.0
 ```
 

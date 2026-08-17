@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../models/dibujo.dart';
+import '../services/creaciones_service.dart';
 import '../services/progreso_dibujo_service.dart';
 
 class TerminarDibujoPage extends StatefulWidget {
@@ -19,6 +20,7 @@ class TerminarDibujoPage extends StatefulWidget {
 
 class _TerminarDibujoPageState extends State<TerminarDibujoPage> {
   final _service = const ProgresoDibujoService();
+  final _creacionesService = const CreacionesService();
   bool guardando = false;
 
   Future<void> completar({required bool conFoto}) async {
@@ -38,6 +40,10 @@ class _TerminarDibujoPageState extends State<TerminarDibujoPage> {
     }
 
     await _service.marcarCompletadoConFoto(widget.dibujo, fotoPath);
+    await _creacionesService.agregar(
+      dibujo: widget.dibujo,
+      imageOriginalPath: fotoPath,
+    );
 
     if (!mounted) return;
     Navigator.of(context).popUntil((route) => route.isFirst);

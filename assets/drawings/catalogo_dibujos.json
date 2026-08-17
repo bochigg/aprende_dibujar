@@ -3,6 +3,7 @@
                     {
                         "id":  "animales_perro",
                         "nombre":  "Perro",
+                        "animationType":  "walk",
                         "categoria":  "animales",
                         "emoji":  "🐶",
                         "color":  "#4CAF50",
@@ -52,6 +53,7 @@
                     {
                         "id":  "animales_gato",
                         "nombre":  "Gato",
+                        "animationType":  "jump",
                         "categoria":  "animales",
                         "emoji":  "🐱",
                         "color":  "#009688",
@@ -101,6 +103,7 @@
                     {
                         "id":  "animales_conejo",
                         "nombre":  "Conejo",
+                        "animationType":  "jump",
                         "categoria":  "animales",
                         "emoji":  "🐰",
                         "color":  "#E91E63",
@@ -150,6 +153,7 @@
                     {
                         "id":  "animales_pez",
                         "nombre":  "Pez",
+                        "animationType":  "swim",
                         "categoria":  "animales",
                         "emoji":  "🐟",
                         "color":  "#2196F3",
@@ -199,6 +203,7 @@
                     {
                         "id":  "animales_tortuga",
                         "nombre":  "Tortuga",
+                        "animationType":  "walk",
                         "categoria":  "animales",
                         "emoji":  "🐢",
                         "color":  "#8BC34A",
@@ -248,6 +253,7 @@
                     {
                         "id":  "animales_leon",
                         "nombre":  "León",
+                        "animationType":  "walk",
                         "categoria":  "animales",
                         "emoji":  "🦁",
                         "color":  "#FF9800",
@@ -297,6 +303,7 @@
                     {
                         "id":  "animales_elefante",
                         "nombre":  "Elefante",
+                        "animationType":  "walk",
                         "categoria":  "animales",
                         "emoji":  "🐘",
                         "color":  "#607D8B",
@@ -346,6 +353,7 @@
                     {
                         "id":  "animales_dinosaurio",
                         "nombre":  "Dinosaurio",
+                        "animationType":  "walk",
                         "categoria":  "animales",
                         "emoji":  "🦕",
                         "color":  "#7CB342",
@@ -393,8 +401,35 @@
                                   ]
                     },
                     {
+                        "id":  "animales_jirafa",
+                        "nombre": "Jirafa",
+                        "animationType": "walk",
+                        "categoria": "animales",
+                        "emoji": "🦒",
+                        "color": "#FFB300",
+                        "dificultad": "Media",
+                        "edadSugerida": "7-10",
+                        "puntos": 16,
+                        "assetFolder": "assets/animales/jirafa",
+                        "pasos": [
+                            { "guia": "Dibuja un óvalo para comenzar la cabeza de la jirafa." },
+                            { "guia": "Agrega el cuello largo debajo de la cabeza." },
+                            { "guia": "Dibuja los cuernos y las orejas." },
+                            { "guia": "Agrega el hocico redondeado y completa la cabeza." },
+                            { "guia": "Dibuja los ojos y la sonrisa de la jirafa." },
+                            { "guia": "Traza el cuerpo, las patas y la pequeña cola." },
+                            { "guia": "Agrega las primeras manchas del cuello y el cuerpo." },
+                            { "guia": "Completa más manchas grandes y pequeñas por todo el cuerpo." },
+                            { "guia": "Dibuja las pezuñas y termina las manchas de las patas." },
+                            { "guia": "Agrega el flequillo y los detalles de la cara." },
+                            { "guia": "Completa la crin que recorre el cuello y la cola." },
+                            { "guia": "Termina la jirafa con el suelo y el pasto alrededor." }
+                        ]
+                    },
+                    {
                         "id":  "objetos_tuntunsahur",
                         "nombre":  "TunTunSahur",
+                        "animationType":  "bounce",
                         "categoria":  "objetos",
                         "emoji":  "🪵",
                         "color":  "#8D6E63",
@@ -417,8 +452,87 @@
                                   ]
                     },
                     {
+                        "id": "espacio_saturno",
+                        "nombre": "Saturno",
+                        "animationType": "float",
+                        "categoria": "espacio",
+                        "emoji": "🪐",
+                        "color": "#5C6BC0",
+                        "dificultad": "Media",
+                        "edadSugerida": "7-10",
+                        "puntos": 16,
+                        "assetFolder": "assets/espacio/saturno",
+                        "pasos": [
+                            { "guia": "Dibuja un círculo grande para formar el planeta." },
+                            { "guia": "Agrega el primer anillo alrededor de Saturno." },
+                            { "guia": "Dibuja los anillos interiores del planeta." },
+                            { "guia": "Completa el contorno de los anillos." },
+                            { "guia": "Agrega una primera franja sobre la superficie." },
+                            { "guia": "Dibuja más franjas curvas alrededor del planeta." },
+                            { "guia": "Completa las bandas de Saturno." },
+                            { "guia": "Agrega los primeros cráteres y detalles." },
+                            { "guia": "Dibuja más cráteres y marcas pequeñas." },
+                            { "guia": "Completa la textura y las sombras del planeta." },
+                            { "guia": "Agrega estrellas alrededor de Saturno." },
+                            { "guia": "Termina con más estrellas y detalles del espacio." }
+                        ]
+                    },
+                    {
+                        "id": "espacio_luna",
+                        "nombre": "Luna",
+                        "animationType": "float",
+                        "categoria": "espacio",
+                        "emoji": "🌙",
+                        "color": "#5C6BC0",
+                        "dificultad": "Media",
+                        "edadSugerida": "7-10",
+                        "puntos": 16,
+                        "assetFolder": "assets/espacio/luna",
+                        "pasos": [
+                            { "guia": "Dibuja un círculo grande para formar la Luna." },
+                            { "guia": "Agrega una curva interior para comenzar la Luna creciente." },
+                            { "guia": "Completa la forma creciente con un borde irregular." },
+                            { "guia": "Refuerza el borde interior de la Luna." },
+                            { "guia": "Dibuja los primeros cráteres grandes." },
+                            { "guia": "Agrega más cráteres de diferentes tamaños." },
+                            { "guia": "Completa los cráteres y pequeños detalles de la superficie." },
+                            { "guia": "Agrega más marcas y detalles en la Luna." },
+                            { "guia": "Dibuja líneas suaves para darle textura a la superficie." },
+                            { "guia": "Completa las líneas y sombras de la Luna." },
+                            { "guia": "Agrega estrellas alrededor de la Luna." },
+                            { "guia": "Termina con nubes y más detalles del cielo nocturno." }
+                        ]
+                    },
+                    {
+                        "id": "espacio_cohete",
+                        "nombre": "Cohete",
+                        "animationType": "rocket",
+                        "categoria": "espacio",
+                        "emoji": "🚀",
+                        "color": "#7E57C2",
+                        "dificultad": "Media",
+                        "edadSugerida": "7-10",
+                        "puntos": 16,
+                        "assetFolder": "assets/espacio/cohete",
+                        "pasos": [
+                            { "guia": "Dibuja la forma alargada del cuerpo del cohete." },
+                            { "guia": "Agrega la punta redondeada del cohete." },
+                            { "guia": "Dibuja la ventana circular en el cuerpo." },
+                            { "guia": "Agrega las dos aletas laterales." },
+                            { "guia": "Dibuja la primera parte de la base y la llama." },
+                            { "guia": "Completa la base y agrega la segunda franja de la punta." },
+                            { "guia": "Dibuja las franjas decorativas en la parte superior." },
+                            { "guia": "Agrega los pequeños círculos de la franja." },
+                            { "guia": "Completa las franjas inferiores del cohete." },
+                            { "guia": "Dibuja la primera llama debajo del cohete." },
+                            { "guia": "Completa la llama con sus diferentes puntas." },
+                            { "guia": "Termina con planetas, estrellas y el espacio alrededor." }
+                        ]
+                    },
+                    {
                         "id":  "vehiculos_auto",
                         "nombre":  "Auto",
+                        "animationType":  "drive",
                         "categoria":  "vehiculos",
                         "emoji":  "🚗",
                         "color":  "#2196F3",
@@ -441,6 +555,7 @@
                     {
                         "id":  "vehiculos_camion",
                         "nombre":  "Camión",
+                        "animationType":  "drive",
                         "categoria":  "vehiculos",
                         "emoji":  "🚚",
                         "color":  "#FF9800",
@@ -462,10 +577,124 @@
                                       { "guia": "Suma el tanque y las líneas inferiores de la caja." },
                                       { "guia": "Agrega sombras suaves para terminar el camión." }
                                   ]
+                    },
+                    {
+                        "id": "objetos_jarron_flor",
+                        "nombre": "Jarrón con flor",
+                        "animationType": "bounce",
+                        "categoria": "objetos",
+                        "emoji": "🏺",
+                        "color": "#E91E63",
+                        "dificultad": "Fácil",
+                        "edadSugerida": "7-10",
+                        "puntos": 14,
+                        "assetFolder": "assets/objetos/jarron_flor",
+                        "pasos": [
+                            { "guia": "Dibuja un círculo suave para la panza de la maceta." },
+                            { "guia": "Agrega la línea plana para la base abajo." },
+                            { "guia": "Dibuja el borde superior de la maceta." },
+                            { "guia": "Dibuja una línea recta vertical para el tallo." },
+                            { "guia": "Dibuja la flor con sus cinco pétalos redondeados." },
+                            { "guia": "Agrega las dos hojas a los lados para terminar tu dibujo." }
+                        ]
+                    },
+                    {
+                        "id": "objetos_pc_escritorio",
+                        "nombre": "PC de escritorio",
+                        "animationType": "bounce",
+                        "categoria": "objetos",
+                        "emoji": "🖥️",
+                        "color": "#607D8B",
+                        "dificultad": "Fácil",
+                        "edadSugerida": "7-10",
+                        "puntos": 15,
+                        "assetFolder": "assets/objetos/pc_escritorio",
+                        "pasos": [
+                            { "guia": "Dibuja el marco exterior y la pantalla del monitor." },
+                            { "guia": "Agrega el soporte y la base redondeada debajo del monitor." },
+                            { "guia": "Dibuja el marco del teclado frente a la base." },
+                            { "guia": "Dibuja las teclas y la barra espaciadora en el teclado." },
+                            { "guia": "Agrega el mouse redondeado a la derecha del teclado." },
+                            { "guia": "Dibuja los ojitos y la sonrisa feliz dentro de la pantalla." }
+                        ]
+                    },
+                    {
+                        "id": "vehiculos_tractor",
+                        "nombre": "Tractor",
+                        "animationType": "drive",
+                        "categoria": "vehiculos",
+                        "emoji": "🚜",
+                        "color": "#8BC34A",
+                        "dificultad": "Media",
+                        "edadSugerida": "7-10",
+                        "puntos": 16,
+                        "assetFolder": "assets/vehiculos/tractor",
+                        "pasos": [
+                            { "guia": "Dibuja las dos ruedas: una pequeña y otra grande." },
+                            { "guia": "Une las ruedas con una línea para comenzar el tractor." },
+                            { "guia": "Agrega la parte del motor y la forma de la carrocería." },
+                            { "guia": "Dibuja la cabina del conductor y su techo." },
+                            { "guia": "Agrega el volante y completa la entrada de la cabina." },
+                            { "guia": "Dibuja el caño de escape y las líneas del motor." },
+                            { "guia": "Agrega los centros de las ruedas." },
+                            { "guia": "Dibuja el relieve de la rueda trasera." },
+                            { "guia": "Completa el relieve de la rueda delantera." },
+                            { "guia": "Agrega el frente y los detalles del motor." },
+                            { "guia": "Dibuja los escalones para subir a la cabina." },
+                            { "guia": "Termina el tractor con el suelo y el pasto." }
+                        ]
+                    },
+                    {
+                        "id": "objetos_globo_aerostatico",
+                        "nombre": "Globo aerostático",
+                        "animationType": "float",
+                        "categoria": "objetos",
+                        "emoji": "🎈",
+                        "color": "#42A5F5",
+                        "dificultad": "Media",
+                        "edadSugerida": "7-10",
+                        "puntos": 16,
+                        "assetFolder": "assets/objetos/globo_aerostatico",
+                        "pasos": [
+                            { "guia": "Dibuja la forma grande y redondeada del globo." },
+                            { "guia": "Agrega el cuello pequeño debajo del globo." },
+                            { "guia": "Dibuja la canasta debajo del cuello." },
+                            { "guia": "Traza una línea curva para marcar la parte superior del globo." },
+                            { "guia": "Agrega una segunda línea curva para formar otra franja." },
+                            { "guia": "Dibuja una tercera franja curva y completa las bandas horizontales." },
+                            { "guia": "Traza las líneas verticales que dividen el globo en paneles." },
+                            { "guia": "Agrega las líneas horizontales que cruzan los paneles." },
+                            { "guia": "Dibuja los adornos en zigzag y las cuerdas debajo del globo." },
+                            { "guia": "Agrega las formas redondeadas de la parte superior del globo." },
+                            { "guia": "Completa los detalles de la canasta y las pequeñas gotas decorativas." },
+                            { "guia": "Termina el dibujo con nubes y pajaritos alrededor del globo." }
+                        ]
+                    },
+                    {
+                        "id": "objetos_bicicleta",
+                        "nombre": "Bicicleta",
+                        "animationType": "drive",
+                        "categoria": "objetos",
+                        "emoji": "🚲",
+                        "color": "#26A69A",
+                        "dificultad": "Media",
+                        "edadSugerida": "7-10",
+                        "puntos": 16,
+                        "assetFolder": "assets/objetos/bicicleta",
+                        "pasos": [
+                            { "guia": "Dibuja las dos ruedas grandes y redondas." },
+                            { "guia": "Une las ruedas con una línea para comenzar el cuadro." },
+                            { "guia": "Agrega las barras principales del cuadro de la bicicleta." },
+                            { "guia": "Dibuja el asiento y el manubrio." },
+                            { "guia": "Completa el cuadro y agrega los detalles del manubrio." },
+                            { "guia": "Dibuja los centros de las ruedas y la primera parte de la cadena." },
+                            { "guia": "Agrega el grosor de las cubiertas y los pedales." },
+                            { "guia": "Completa la cadena y el guardabarros trasero." },
+                            { "guia": "Agrega el guardabarros delantero y termina los pedales." },
+                            { "guia": "Dibuja la luz delantera y los detalles del cuadro." },
+                            { "guia": "Agrega el soporte del manubrio y completa los guardabarros." },
+                            { "guia": "Termina la bicicleta con la canasta y el suelo con pasto." }
+                        ]
                     }
                 ]
 }
-
-
-
-

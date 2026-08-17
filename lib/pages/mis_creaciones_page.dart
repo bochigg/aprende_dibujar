@@ -2,9 +2,8 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 
-import '../data/dibujos.dart';
-import '../models/dibujo.dart';
-import '../services/progreso_dibujo_service.dart';
+import '../models/creacion_guardada.dart';
+import '../services/creaciones_service.dart';
 
 class MisCreacionesPage extends StatefulWidget {
   const MisCreacionesPage({super.key});
@@ -14,8 +13,8 @@ class MisCreacionesPage extends StatefulWidget {
 }
 
 class _MisCreacionesPageState extends State<MisCreacionesPage> {
-  final _progresoService = const ProgresoDibujoService();
-  late Future<List<_CreacionGuardada>> _creacionesFuture;
+  final _creacionesService = const CreacionesService();
+  late Future<List<CreacionGuardada>> _creacionesFuture;
 
   @override
   void initState() {
@@ -23,17 +22,8 @@ class _MisCreacionesPageState extends State<MisCreacionesPage> {
     _creacionesFuture = _cargarCreaciones();
   }
 
-  Future<List<_CreacionGuardada>> _cargarCreaciones() async {
-    final creaciones = <_CreacionGuardada>[];
-    for (final dibujo in todosLosDibujos) {
-      final progreso = await _progresoService.obtener(dibujo.id);
-      final fotoPath = progreso.fotoPath;
-      if (fotoPath != null && await File(fotoPath).exists()) {
-        creaciones.add(_CreacionGuardada(dibujo: dibujo, fotoPath: fotoPath));
-      }
-    }
-    return creaciones;
-  }
+  Future<List<CreacionGuardada>> _cargarCreaciones() =>
+      _creacionesService.obtenerTodas();
 
   @override
   Widget build(BuildContext context) {
@@ -47,7 +37,7 @@ class _MisCreacionesPageState extends State<MisCreacionesPage> {
           style: TextStyle(fontWeight: FontWeight.bold),
         ),
       ),
-      body: FutureBuilder<List<_CreacionGuardada>>(
+      body: FutureBuilder<List<CreacionGuardada>>(
         future: _creacionesFuture,
         builder: (context, snapshot) {
           if (!snapshot.hasData) {
@@ -67,7 +57,7 @@ class _MisCreacionesPageState extends State<MisCreacionesPage> {
 class _AlbumCreaciones extends StatelessWidget {
   const _AlbumCreaciones({required this.creaciones});
 
-  final List<_CreacionGuardada> creaciones;
+  final List<CreacionGuardada> creaciones;
 
   @override
   Widget build(BuildContext context) {
@@ -133,7 +123,7 @@ class _AlbumCreaciones extends StatelessWidget {
 class _FotoAlbum extends StatelessWidget {
   const _FotoAlbum({required this.creacion});
 
-  final _CreacionGuardada creacion;
+  final CreacionGuardada creacion;
 
   @override
   Widget build(BuildContext context) {
@@ -154,11 +144,11 @@ class _FotoAlbum extends StatelessWidget {
             children: [
               Expanded(
                 child: Hero(
-                  tag: creacion.fotoPath,
+                  tag: creacion.id,
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(10),
                     child: Image.file(
-                      File(creacion.fotoPath),
+                      File(creacion.imageOriginalPath),
                       width: double.infinity,
                       fit: BoxFit.cover,
                       errorBuilder: (_, _, _) => const ColoredBox(
@@ -171,7 +161,7 @@ class _FotoAlbum extends StatelessWidget {
               ),
               const SizedBox(height: 8),
               Text(
-                creacion.dibujo.nombre,
+                creacion.nombre,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(fontWeight: FontWeight.w800),
@@ -192,7 +182,7 @@ class _FotoAlbum extends StatelessWidget {
 class _VisorCreacionPage extends StatelessWidget {
   const _VisorCreacionPage({required this.creacion});
 
-  final _CreacionGuardada creacion;
+  final CreacionGuardada creacion;
 
   @override
   Widget build(BuildContext context) {
@@ -206,9 +196,9 @@ class _VisorCreacionPage extends StatelessWidget {
             maxScale: 5,
             child: Center(
               child: Hero(
-                tag: creacion.fotoPath,
+                tag: creacion.id,
                 child: Image.file(
-                  File(creacion.fotoPath),
+                  File(creacion.imageOriginalPath),
                   fit: BoxFit.contain,
                   errorBuilder: (_, _, _) => const Icon(
                     Icons.broken_image_outlined,
@@ -236,17 +226,21 @@ class _VisorCreacionPage extends StatelessWidget {
           ),
           Positioned(
             left: 20,
-            right: 70,
+            right: 20,
             bottom: 18,
             child: SafeArea(
-              child: Text(
-                creacion.dibujo.nombre,
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 20,
-                  fontWeight: FontWeight.bold,
-                  shadows: [Shadow(color: Colors.black, blurRadius: 8)],
-                ),
+              child: Row(
+                children: [
+                  Text(
+                    creacion.nombre,
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 20,
+                      fontWeight: FontWeight.bold,
+                      shadows: [Shadow(color: Colors.black, blurRadius: 8)],
+                    ),
+                  ),
+                ],
               ),
             ),
           ),
@@ -293,11 +287,4 @@ class _AlbumVacio extends StatelessWidget {
       ),
     );
   }
-}
-
-class _CreacionGuardada {
-  const _CreacionGuardada({required this.dibujo, required this.fotoPath});
-
-  final Dibujo dibujo;
-  final String fotoPath;
 }

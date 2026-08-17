@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:image/image.dart' as img;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:aprende_dibujar/main.dart';
 import 'package:aprende_dibujar/data/catalogo_dibujos.dart';
+import 'package:aprende_dibujar/models/creacion_guardada.dart';
+import 'package:aprende_dibujar/models/dibujo.dart';
+import 'package:aprende_dibujar/services/drawing_image_processor.dart';
 
 void main() {
   setUpAll(() async {
@@ -168,27 +172,108 @@ void main() {
     expect(find.textContaining('Finalizado 100%'), findsOneWidget);
   });
 
-  testWidgets('finalizar sin foto vuelve al inicio sin actualizar un widget desmontado', (
-    tester,
-  ) async {
-    SharedPreferences.setMockInitialValues({
-      'usuario.nombre': 'Usuario',
-      'progreso.animales_gato.ultimoPaso': 11,
-    });
-
-    await tester.pumpWidget(const AprendeADibujarApp());
-    await tester.tap(find.text('Animales'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Gato'));
-    await tester.pumpAndSettle();
-
-    expect(find.text('Paso 12 de 12'), findsOneWidget);
-    await tester.tap(find.text('Finalizar'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Finalizar sin foto'));
-    await tester.pumpAndSettle();
-
-    expect(find.text('¿Qué querés dibujar?'), findsOneWidget);
-    expect(tester.takeException(), isNull);
+  test('el catálogo define animaciones extensibles', () {
+    final catalogo = CatalogoDibujos.instance;
+    expect(catalogo.porId('animales_pez')!.animationType, AnimationType.swim);
+    expect(
+      catalogo.porId('vehiculos_auto')!.animationType,
+      AnimationType.drive,
+    );
+    expect(catalogo.porId('animales_gato')!.animationType, AnimationType.jump);
   });
+
+  test('una creación conserva sus metadatos al persistirse', () {
+    final creacion = CreacionGuardada(
+      id: 'creacion_1',
+      drawingId: 'animales_pez',
+      nombre: 'Pez',
+      categoria: CategoriaDibujo.animales,
+      animationType: AnimationType.swim,
+      imageOriginalPath: '/dibujos/pez.jpg',
+      imageProcessedPath: '/dibujos/procesadas/pez.png',
+      createdAt: DateTime.utc(2026, 8, 15),
+    );
+    final restaurada = CreacionGuardada.fromJson(creacion.toJson());
+
+    expect(restaurada.drawingId, creacion.drawingId);
+    expect(restaurada.animationType, AnimationType.swim);
+    expect(restaurada.imageProcessedPath, creacion.imageProcessedPath);
+    expect(restaurada.createdAt, creacion.createdAt);
+  });
+
+  test('el procesador separa el dibujo de la mesa y la hoja', () {
+    final photo = img.Image(width: 500, height: 400, numChannels: 4);
+    for (var y = 0; y < photo.height; y++) {
+      for (var x = 0; x < photo.width; x++) {
+        final isPaper = x >= 70 && x <= 430 && y >= 35 && y <= 365;
+        final dx = x - 250;
+        final dy = y - 200;
+        final isDrawing = dx * dx + dy * dy <= 65 * 65;
+        if (isDrawing) {
+          photo.setPixelRgba(x, y, 35, 35, 35, 255);
+        } else if (isPaper) {
+          photo.setPixelRgba(x, y, 246, 244, 240, 255);
+        } else {
+          photo.setPixelRgba(x, y, 105, 63, 38, 255);
+        }
+      }
+    }
+
+    final result = DrawingImageProcessor.processDecodedImage(photo);
+
+    expect(result.width, lessThan(220));
+    expect(result.height, lessThan(220));
+    expect(result.getPixel(0, 0).a, lessThan(20));
+    expect(result.getPixel(result.width ~/ 2, result.height ~/ 2).a, 255);
+  });
+
+  testWidgets(
+    'finalizar sin foto vuelve al inicio sin actualizar un widget desmontado',
+    (tester) async {
+      SharedPreferences.setMockInitialValues({
+        'usuario.nombre': 'Usuario',
+        'progreso.animales_gato.ultimoPaso': 11,
+      });
+
+      await tester.pumpWidget(const AprendeADibujarApp());
+      await tester.tap(find.text('Animales'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Gato'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Paso 12 de 12'), findsOneWidget);
+      await tester.tap(find.text('Finalizar'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Finalizar sin foto'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('¿Qué querés dibujar?'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'muestra los objetos disponibles y permite abrir jarron con flor',
+    (tester) async {
+      await tester.pumpWidget(const AprendeADibujarApp());
+      await tester.scrollUntilVisible(
+        find.text('Objetos'),
+        300,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.ensureVisible(find.text('Objetos'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Objetos'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Jarrón con flor'), findsOneWidget);
+      expect(find.text('TunTunSahur'), findsOneWidget);
+      expect(find.text('PC de escritorio'), findsOneWidget);
+
+      await tester.tap(find.text('Jarrón con flor'));
+      await tester.pumpAndSettle();
+      expect(find.text('Dibujemos un jarrón con flor'), findsOneWidget);
+      expect(find.text('Paso 1 de 6'), findsOneWidget);
+    },
+  );
 }

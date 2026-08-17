@@ -1,5 +1,27 @@
 import 'package:flutter/material.dart';
 
+enum AnimationType {
+  swim,
+  walk,
+  jump,
+  fly,
+  drive,
+  rocket,
+  float,
+  spin,
+  bounce,
+  defaultAnimation;
+
+  String get catalogValue => this == defaultAnimation ? 'default' : name;
+
+  static AnimationType fromCatalog(String? value) {
+    return AnimationType.values.firstWhere(
+      (type) => type.catalogValue == value,
+      orElse: () => AnimationType.defaultAnimation,
+    );
+  }
+}
+
 enum CategoriaDibujo {
   animales,
   vehiculos,
@@ -30,6 +52,7 @@ class Dibujo {
     required this.dificultad,
     required this.edadSugerida,
     required this.puntos,
+    this.animationType = AnimationType.defaultAnimation,
     this.assetFolder,
     this.pasos = const [],
   });
@@ -42,6 +65,7 @@ class Dibujo {
   final String dificultad;
   final String edadSugerida;
   final int puntos;
+  final AnimationType animationType;
   final String? assetFolder;
   final List<PasoDibujo> pasos;
 

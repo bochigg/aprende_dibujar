@@ -11,7 +11,6 @@ import '../services/usuario_service.dart';
 import '../widgets/categoria.dart';
 import 'galeria_dibujos_page.dart';
 import 'mis_creaciones_page.dart';
-import 'proximamente_page.dart';
 
 class InicioPage extends StatefulWidget {
   const InicioPage({super.key});
@@ -332,14 +331,16 @@ class _InicioPageState extends State<InicioPage> {
                     emoji: '🚀',
                     nombre: 'Espacio',
                     color: Colors.purple,
-                    onTap: () => Navigator.of(context).push(
-                      MaterialPageRoute<void>(
-                        builder: (_) => const ProximamentePage(
-                          titulo: 'Espacio',
-                          emoji: '🚀',
-                        ),
-                      ),
-                    ),
+                    onTap: () => Navigator.of(context)
+                        .push(
+                          MaterialPageRoute<void>(
+                            builder: (_) => GaleriaDibujosPage(
+                              titulo: 'Espacio',
+                              dibujos: dibujosEspacio,
+                            ),
+                          ),
+                        )
+                        .then((_) => _recargar()),
                   ),
                 ],
               ),

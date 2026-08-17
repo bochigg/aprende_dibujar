@@ -646,6 +646,116 @@ Si Flutter queda esperando un lock, comprobar que no haya otro `flutter analyze`
 
 ## 15. Próximos pasos recomendados
 
+---
+
+# ACTUALIZACIÓN VIGENTE — 2026-08-17
+
+Esta sección actualiza la información histórica anterior. Si existe una contradicción, prevalecen el repositorio actual y esta sección.
+
+## Estado actual
+
+Aprende a Dibujar sigue siendo una aplicación Flutter Android, offline y orientada a niños de 7 a 10 años. Enseña a dibujar en papel mediante imágenes progresivas; no es una app de dibujo digital y no debe agregarse un canvas táctil sin autorización.
+
+Se mantienen exactamente cuatro categorías: Animales, Vehículos, Objetos y Espacio.
+
+Contenido agregado actualmente:
+
+- Animales: Perro (`perro_v3`), Gato (`gato_v3`), Conejo (`conejo_v2`), Pez (`pez_v2`), Tortuga, León, Elefante, Dinosaurio y Jirafa.
+- Vehículos: Auto, Camión y Tractor.
+- Objetos: TunTunSahur, Jarrón con flor, PC de escritorio, Globo aerostático y Bicicleta.
+- Espacio: Cohete y Luna.
+
+Objetos y Espacio ya abren sus galerías. Espacio dejó de mostrar “Próximamente” y usa `dibujosEspacio` en `InicioPage`.
+
+## Assets y recorte
+
+Los tutoriales usan PNG con la convención `paso_01.png`, `paso_02.png`, etc. Se eliminaron las carpetas antiguas no utilizadas `assets/animales/conejo/`, `assets/animales/gato/` y `assets/animales/pez/`. Las carpetas con `v2` o `v3` que permanecen son activas y están referenciadas por el catálogo; no eliminarlas sin reemplazo validado.
+
+Para todos los recortes se debe usar exclusivamente `tools/recortar_tutorial.py`. Las nuevas plantillas deben tener cuadros visibles, iguales, alineados, preferentemente 1:1, con el dibujo centrado y sin texto, números ni etiquetas.
+
+Modo preferido para plantillas regulares:
+
+```powershell
+python tools/recortar_tutorial.py imagen.png --filas X --columnas Y --salida assets/<categoria>/<slug> --margen-x N --margen-y N --espacio-x N --espacio-y N
+```
+
+El script admite `--borde-interno N` para retirar pequeños bordes de plantilla y `--auto-grilla` como respaldo para imágenes antiguas o imperfectas. El modo automático detecta separadores grises largos, pero siempre se deben revisar visualmente los recortes.
+
+Al agregar un dibujo: detectar filas/columnas, ejecutar el script, revisar pasos iniciales/intermedios/finales, regenerar si hay cortes, agregar la carpeta a `pubspec.yaml`, registrar id único, metadata, `animationType`, `assetFolder` y una guía por paso en `catalogo_dibujos.json`, y conectar la categoría a la galería si aún mostraba “Próximamente”.
+
+## Trabajo en Windows
+
+Flutter puede bloquearse dentro del sandbox. Usar `C:\flutter\bin\flutter.bat` y pedir ejecución fuera del sandbox si no responde; no insistir con reintentos prolongados dentro del sandbox. Aplicar la misma regla a Python al ejecutar el script de recorte o `py_compile`.
+
+Validaciones habituales:
+
+```powershell
+C:\flutter\bin\flutter.bat analyze
+C:\flutter\bin\flutter.bat test
+python -m py_compile tools/recortar_tutorial.py
+```
+
+## Firma Android y builds release
+
+La aplicación ya está configurada para firmar builds release con una upload key propia, en lugar de usar la clave debug.
+
+- Keystore local: `C:\Users\Seba\upload-keystore.jks`
+- Archivo local de credenciales: `android/key.properties`
+- Alias: `upload`
+- `key.properties` está excluido por `.gitignore`; nunca subirlo a GitHub ni compartir la contraseña.
+- Configuración Gradle: `android/app/build.gradle.kts`
+- `buildTypes.release` usa `signingConfigs.release`.
+
+El archivo `android/key.properties` contiene las contraseñas reales y no debe imprimirse, copiarse al chat ni incluirse en commits. En otra PC hay que copiar el keystore de forma segura y recrear ese archivo con la ruta local correspondiente.
+
+Comandos para un APK release firmado:
+
+```powershell
+C:\flutter\bin\flutter.bat clean
+C:\flutter\bin\flutter.bat pub get
+C:\flutter\bin\flutter.bat build apk --release
+```
+
+Salida verificada:
+
+```text
+build\app\outputs\flutter-apk\app-release.apk
+```
+
+Para Google Play se recomienda generar un App Bundle:
+
+```powershell
+C:\flutter\bin\flutter.bat build appbundle --release
+```
+
+La misma upload key debe conservarse para futuras versiones. Perderla o cambiarla puede impedir actualizar la aplicación distribuida. La estrategia prevista para Google Play es conservar esta upload key y usar Play App Signing para la clave final.
+
+El build release verificado generó un APK de aproximadamente 262 MB. Flutter mostró la advertencia conocida de `flutter_onnxruntime`, que aplica un Kotlin Gradle Plugin que podría dejar de ser compatible en futuras versiones de Flutter. No impidió la compilación.
+
+## Decisión actual sobre fotografías y animaciones
+
+El flujo visible de recorte, contorno y “Cobrar vida” fue retirado porque no funcionaba correctamente.
+
+Actualmente, al finalizar un dibujo:
+
+- el niño puede tomar una fotografía;
+- la foto se guarda directamente, sin recorte ni contorno;
+- se conserva el progreso, los puntos y la creación guardada;
+- la aplicación vuelve al inicio después de guardar.
+
+En `Mis creaciones` se mantiene el álbum y la posibilidad de ampliar las fotos, pero ya no aparece el botón “Cobrar vida”. Los archivos y dependencias internas del procesamiento/animación quedaron conservados para una posible etapa futura, pero no están conectados al flujo visible.
+
+## Reglas vigentes
+
+- Hacer cambios pequeños y verificables; no refactors generales.
+- No crear categorías nuevas.
+- Si el usuario entrega un reemplazo, reemplazar la versión anterior después de verificar la nueva.
+- No dejar carpetas de versiones sin uso.
+- No borrar carpetas activas referenciadas por catálogo o `pubspec.yaml`.
+- No eliminar datos persistidos sin autorización.
+- No hacer commit ni push sin pedido explícito.
+- Actualizar este handoff cuando cambie de forma importante la funcionalidad o el flujo de trabajo.
+
 ### Tarea inmediata
 
 1. Abrir la app en el teléfono y recorrer los 12 pasos completos de Pez, Tortuga, León y Elefante.

@@ -8,6 +8,9 @@ Aplicación Flutter pensada para que los niños aprendan a dibujar paso a paso d
 - Organiza el contenido por categorías.
 - Guarda el progreso de cada dibujo.
 - Permite ver las creaciones guardadas en un álbum propio.
+- Hace cobrar vida al dibujo real del niño con animaciones locales.
+- Procesa las fotografías en el dispositivo, sin subirlas a servidores.
+- Permite encuadrar y recortar el dibujo antes de guardarlo.
 - Incluye modo pantalla completa para una experiencia más limpia.
 - Tiene opción para restablecer la app y empezar desde cero.
 
@@ -22,6 +25,7 @@ Aplicación Flutter pensada para que los niños aprendan a dibujar paso a paso d
 
 - Progreso por dibujo.
 - Álbum de creaciones guardadas.
+- Varias fotos por dibujo y reproducción posterior de su animación.
 - Pantalla completa.
 - Menú de ajustes con opción de restablecimiento total.
 - Flujo inicial para pedir el nombre del usuario.
@@ -40,7 +44,7 @@ flutter run
 
 ## Versión
 
-`1.8.0+18`
+`1.10.5+26`
 
 ## Estructura general
 
