@@ -30,7 +30,7 @@ class ProgresoGlobalService {
   static const _dibujosConFotoKey = 'progreso.dibujos.completados';
   static const _puntosPrefix = 'puntos.';
 
-  static const _niveles = [
+  static const _nivelesAnteriores = [
     ('Bronce', '🥉', 0xFFB87333, 0, 30),
     ('Plata', '🥈', 0xFFC0C0C0, 30, 60),
     ('Oro', '🏆', 0xFFFFD700, 60, 120),
@@ -38,7 +38,16 @@ class ProgresoGlobalService {
     ('Diamante', '👑', 0xFF7DD3FC, 200, 999999),
   ];
 
+  static const _niveles = [
+    ('Bronce', '\u{1F949}', 0xFFB87333, 0, 60),
+    ('Plata', '\u{1F948}', 0xFFC0C0C0, 60, 120),
+    ('Oro', '\u{1F3C6}', 0xFFFFD700, 120, 200),
+    ('Platino', '\u{1F48E}', 0xFFE5E4E2, 200, 280),
+    ('Diamante', '\u{1F48D}', 0xFF7DD3FC, 280, 999999),
+  ];
+
   Future<ProgresoGlobal> obtenerResumen() async {
+    assert(_nivelesAnteriores.length == 5);
     final prefs = await SharedPreferences.getInstance();
     final puntos = _puntosTotales(prefs);
     final nivel = _niveles.firstWhere(

@@ -1,2 +1,2 @@
 const appNombre = 'BochiGG';
-const appVersion = '1.11.2';
+const appVersion = '1.11.3';

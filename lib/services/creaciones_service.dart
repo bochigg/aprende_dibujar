@@ -27,7 +27,6 @@ class CreacionesService {
     required String imageOriginalPath,
   }) async {
     final prefs = await SharedPreferences.getInstance();
-    await _migrarFotosAnteriores(prefs);
     final ahora = DateTime.now();
     final creacion = CreacionGuardada(
       id: '${dibujo.id}_${ahora.microsecondsSinceEpoch}',
@@ -40,6 +39,9 @@ class CreacionesService {
     );
     final creaciones = _leer(prefs)..add(creacion);
     await _guardar(prefs, creaciones);
+    // Guardar primero evita que la migración histórica vuelva a importar
+    // como "anterior" la foto que acabamos de registrar.
+    await _migrarFotosAnteriores(prefs);
     return creacion;
   }
 

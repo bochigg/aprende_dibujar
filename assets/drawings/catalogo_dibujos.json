@@ -530,6 +530,58 @@
                         ]
                     },
                     {
+                        "id": "espacio_ovni",
+                        "nombre": "OVNI",
+                        "animationType": "float",
+                        "categoria": "espacio",
+                        "emoji": "🛸",
+                        "color": "#7E57C2",
+                        "dificultad": "Media",
+                        "edadSugerida": "7-10",
+                        "puntos": 16,
+                        "assetFolder": "assets/espacio/ovni",
+                        "pasos": [
+                            { "guia": "Dibuja un arco redondeado para la cúpula del ovni." },
+                            { "guia": "Agrega un óvalo grande debajo para formar el platillo." },
+                            { "guia": "Dibuja una segunda curva para darle grosor al platillo." },
+                            { "guia": "Suma la base redondeada debajo de la nave." },
+                            { "guia": "Dibuja tres ventanillas redondas en la parte superior." },
+                            { "guia": "Agrega luces circulares a lo largo del borde del platillo." },
+                            { "guia": "Dibuja más luces y detalles en la base inferior." },
+                            { "guia": "Agrega las dos patas de aterrizaje en la parte de abajo." },
+                            { "guia": "Dibuja la antena con una bolita en la punta." },
+                            { "guia": "Suma la base de la antena y detalles en la cabina." },
+                            { "guia": "Dibuja los brillos curvos en el vidrio de la cúpula." },
+                            { "guia": "Termina tu dibujo con estrellas y destellos en el espacio." }
+                        ]
+                    },
+                    {
+                        "id": "espacio_astronauta",
+                        "nombre": "Astronauta",
+                        "animationType": "float",
+                        "categoria": "espacio",
+                        "emoji": "👨‍🚀",
+                        "color": "#3F51B5",
+                        "dificultad": "Media",
+                        "edadSugerida": "7-10",
+                        "puntos": 16,
+                        "assetFolder": "assets/espacio/astronauta",
+                        "pasos": [
+                            { "guia": "Dibuja un círculo grande para el casco." },
+                            { "guia": "Agrega la base curva del cuello debajo del casco." },
+                            { "guia": "Dibuja el visor redondeado dentro del casco." },
+                            { "guia": "Agrega los dos módulos a los lados del casco." },
+                            { "guia": "Dibuja el cuerpo del traje espacial y los dos brazos." },
+                            { "guia": "Agrega el panel de control con botones en el pecho." },
+                            { "guia": "Dibuja la franja del cinturón y los guantes." },
+                            { "guia": "Suma las piernas y las botas del astronauta." },
+                            { "guia": "Agrega las líneas en las botas y en los puños." },
+                            { "guia": "Dibuja la mochila de oxígeno y el tubo a un costado." },
+                            { "guia": "Suma los detalles en los hombros y en el traje." },
+                            { "guia": "Termina tu dibujo con estrellas y un planeta en el espacio." }
+                        ]
+                    },
+                    {
                         "id":  "vehiculos_auto",
                         "nombre":  "Auto",
                         "animationType":  "drive",

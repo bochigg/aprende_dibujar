@@ -658,12 +658,14 @@ Aprende a Dibujar sigue siendo una aplicación Flutter Android, offline y orient
 
 Se mantienen exactamente cuatro categorías: Animales, Vehículos, Objetos y Espacio.
 
+La progresión de niveles fue reajustada para que el nivel máximo no se alcance demasiado pronto: Bronce 0–59, Plata 60–119, Oro 120–199, Platino 200–279 y Diamante desde 280 puntos. El catálogo actual suma 313 puntos posibles.
+
 Contenido agregado actualmente:
 
 - Animales: Perro (`perro_v3`), Gato (`gato_v3`), Conejo (`conejo_v2`), Pez (`pez_v2`), Tortuga, León, Elefante, Dinosaurio y Jirafa.
 - Vehículos: Auto, Camión y Tractor.
 - Objetos: TunTunSahur, Jarrón con flor, PC de escritorio, Globo aerostático y Bicicleta.
-- Espacio: Cohete y Luna.
+- Espacio: Cohete, Luna, Saturno, OVNI (`espacio_ovni`) y Astronauta (`espacio_astronauta`).
 
 Objetos y Espacio ya abren sus galerías. Espacio dejó de mostrar “Próximamente” y usa `dibujosEspacio` en `InicioPage`.
 

@@ -52,7 +52,7 @@ void main() {
     await tester.pumpWidget(const AprendeADibujarApp());
     await tester.pumpAndSettle();
 
-    expect(find.text('Plata'), findsOneWidget);
+    expect(find.text('Bronce'), findsOneWidget);
     expect(find.text('30 pts'), findsOneWidget);
     expect(find.text('30 puntos para el siguiente nivel'), findsOneWidget);
   });
