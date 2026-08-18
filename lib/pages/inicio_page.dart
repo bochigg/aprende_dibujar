@@ -5,12 +5,17 @@ import 'package:flutter/services.dart';
 
 import '../app_metadata.dart';
 import '../data/dibujos.dart';
+import '../models/mascota.dart';
+import '../services/mascota_service.dart';
 import '../services/progreso_global_service.dart';
 import '../services/restablecer_app_service.dart';
 import '../services/usuario_service.dart';
 import '../widgets/categoria.dart';
 import 'galeria_dibujos_page.dart';
+import 'logros_page.dart';
+import 'mascota_page.dart';
 import 'mis_creaciones_page.dart';
+import 'seleccionar_mascota_page.dart';
 
 class InicioPage extends StatefulWidget {
   const InicioPage({super.key});
@@ -23,10 +28,12 @@ class _InicioPageState extends State<InicioPage> {
   final _progresoService = const ProgresoGlobalService();
   final _restablecerService = const RestablecerAppService();
   final _usuarioService = const UsuarioService();
+  final _mascotaService = const MascotaService();
 
   late Future<ProgresoGlobal> _resumenFuture;
   late Future<ResumenDibujos> _dibujosFuture;
   late Future<String?> _nombreFuture;
+  late Future<MascotaDefinicion?> _mascotaFuture;
 
   @override
   void initState() {
@@ -41,6 +48,7 @@ class _InicioPageState extends State<InicioPage> {
     _resumenFuture = _progresoService.obtenerResumen();
     _dibujosFuture = _progresoService.obtenerResumenDibujos();
     _nombreFuture = _usuarioService.obtenerNombre();
+    _mascotaFuture = _mascotaService.obtenerMascotaSeleccionada();
   }
 
   void _recargar() {
@@ -346,12 +354,12 @@ class _InicioPageState extends State<InicioPage> {
               ),
               const SizedBox(height: 30),
               const Text(
-                'Compartí tus creaciones',
+                'Tu mascota, logros y creaciones',
                 style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 8),
               Text(
-                'Guardá y mostrá todos los dibujos que hiciste.',
+                'Tu compañero de dibujo, medallas conseguidas y álbum de fotos.',
                 style: TextStyle(
                   fontSize: 15,
                   fontWeight: FontWeight.w600,
@@ -359,6 +367,45 @@ class _InicioPageState extends State<InicioPage> {
                 ),
               ),
               const SizedBox(height: 14),
+              FutureBuilder<MascotaDefinicion?>(
+                future: _mascotaFuture,
+                builder: (context, snapshot) {
+                  final mascota = snapshot.data;
+                  return _BotonMiMascota(
+                    mascota: mascota,
+                    onTap: () {
+                      if (mascota == null) {
+                        Navigator.of(context)
+                            .push(
+                              MaterialPageRoute<void>(
+                                builder: (_) => const SeleccionarMascotaPage(),
+                              ),
+                            )
+                            .then((_) => _recargar());
+                      } else {
+                        Navigator.of(context)
+                            .push(
+                              MaterialPageRoute<void>(
+                                builder: (_) => const MiMascotaPage(),
+                              ),
+                            )
+                            .then((_) => _recargar());
+                      }
+                    },
+                  );
+                },
+              ),
+              const SizedBox(height: 12),
+              _BotonMisLogros(
+                onTap: () => Navigator.of(context)
+                    .push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => const MisLogrosPage(),
+                      ),
+                    )
+                    .then((_) => _recargar()),
+              ),
+              const SizedBox(height: 12),
               _BotonMisCreaciones(
                 onTap: () => Navigator.of(context)
                     .push(
@@ -560,6 +607,118 @@ Future<void> _confirmarSalida(BuildContext context) async {
     } else {
       await SystemNavigator.pop(animated: true);
     }
+  }
+}
+
+class _BotonMiMascota extends StatelessWidget {
+  const _BotonMiMascota({
+    required this.mascota,
+    required this.onTap,
+  });
+
+  final MascotaDefinicion? mascota;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final tieneMascota = mascota != null;
+    final color = tieneMascota ? Color(mascota!.colorHex) : const Color(0xFF00897B);
+
+    return Material(
+      color: color,
+      borderRadius: BorderRadius.circular(18),
+      elevation: 5,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(18),
+        child: Container(
+          width: double.infinity,
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
+          child: Row(
+            children: [
+              Text(
+                tieneMascota ? mascota!.emojiBase : '🐾',
+                style: const TextStyle(fontSize: 38),
+              ),
+              const SizedBox(width: 16),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      tieneMascota ? 'Mi mascota: ${mascota!.nombre}' : 'Elegí tu mascota',
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 21,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                    const SizedBox(height: 3),
+                    Text(
+                      tieneMascota
+                          ? 'Ver sus evoluciones y nivel'
+                          : 'Elegí un compañero de dibujo',
+                      style: const TextStyle(color: Color(0xFFE0F2F1), fontSize: 14),
+                    ),
+                  ],
+                ),
+              ),
+              const Icon(Icons.arrow_forward_ios_rounded, color: Colors.white),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _BotonMisLogros extends StatelessWidget {
+  const _BotonMisLogros({required this.onTap});
+
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: const Color(0xFFE65100),
+      borderRadius: BorderRadius.circular(18),
+      elevation: 5,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(18),
+        child: Container(
+          width: double.infinity,
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
+          child: const Row(
+            children: [
+              Text('🏅', style: TextStyle(fontSize: 38)),
+              SizedBox(width: 16),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Mis logros',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 21,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                    SizedBox(height: 3),
+                    Text(
+                      'Ver mis medallas y desafíos',
+                      style: TextStyle(color: Color(0xFFFFE0B2), fontSize: 14),
+                    ),
+                  ],
+                ),
+              ),
+              Icon(Icons.arrow_forward_ios_rounded, color: Colors.white),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 }
 

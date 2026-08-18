@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
 
 import '../models/dibujo.dart';
+import '../models/progreso_dibujo.dart';
 import '../services/creaciones_service.dart';
+import '../services/logros_service.dart';
+import '../services/mascota_service.dart';
 import '../services/progreso_dibujo_service.dart';
+import 'dibujo_finalizado_page.dart';
 
 class TerminarDibujoPage extends StatefulWidget {
   const TerminarDibujoPage({
@@ -21,6 +25,8 @@ class TerminarDibujoPage extends StatefulWidget {
 class _TerminarDibujoPageState extends State<TerminarDibujoPage> {
   final _service = const ProgresoDibujoService();
   final _creacionesService = const CreacionesService();
+  final _logrosService = const LogrosService();
+  final _mascotaService = const MascotaService();
   bool guardando = false;
 
   Future<void> completar({required bool conFoto}) async {
@@ -45,8 +51,27 @@ class _TerminarDibujoPageState extends State<TerminarDibujoPage> {
       imageOriginalPath: fotoPath,
     );
 
+    // Evaluar logros y evolución de mascota tras subir puntos
+    final nuevosLogros = await _logrosService.evaluarYDesbloquearNuevos();
+    final evolucion = await _mascotaService.evaluarEvolucionTrasProgreso();
+
     if (!mounted) return;
-    Navigator.of(context).popUntil((route) => route.isFirst);
+    Navigator.of(context).pushAndRemoveUntil(
+      MaterialPageRoute<void>(
+        builder: (_) => DibujoFinalizadoPage(
+          dibujo: widget.dibujo,
+          progreso: ProgresoDibujo(
+            ultimoPaso: widget.dibujo.totalPasos - 1,
+            completado: true,
+            fotoPath: fotoPath,
+          ),
+          celebrarAlIniciar: true,
+          logrosDesbloqueados: nuevosLogros,
+          evolucionResultado: evolucion,
+        ),
+      ),
+      (route) => route.isFirst,
+    );
   }
 
   @override

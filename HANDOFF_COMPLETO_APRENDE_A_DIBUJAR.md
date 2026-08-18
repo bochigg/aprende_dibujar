@@ -648,7 +648,7 @@ Si Flutter queda esperando un lock, comprobar que no haya otro `flutter analyze`
 
 ---
 
-# ACTUALIZACIÓN VIGENTE — 2026-08-17
+# ACTUALIZACIÓN VIGENTE — 2026-08-18
 
 Esta sección actualiza la información histórica anterior. Si existe una contradicción, prevalecen el repositorio actual y esta sección.
 
@@ -658,16 +658,72 @@ Aprende a Dibujar sigue siendo una aplicación Flutter Android, offline y orient
 
 Se mantienen exactamente cuatro categorías: Animales, Vehículos, Objetos y Espacio.
 
-La progresión de niveles fue reajustada para que el nivel máximo no se alcance demasiado pronto: Bronce 0–59, Plata 60–119, Oro 120–199, Platino 200–279 y Diamante desde 280 puntos. El catálogo actual suma 313 puntos posibles.
+La progresión de niveles actual: Bronce 0–59, Plata 60–119, Oro 120–199, Platino 200–279 y Diamante desde 280 puntos. El catálogo actual suma 343 puntos posibles y 23 dibujos disponibles.
+
+Versión actual: `1.11.16+43` en `pubspec.yaml` y `1.11.16` en `lib/app_metadata.dart`.
 
 Contenido agregado actualmente:
 
-- Animales: Perro (`perro_v3`), Gato (`gato_v3`), Conejo (`conejo_v2`), Pez (`pez_v2`), Tortuga, León, Elefante, Dinosaurio y Jirafa.
-- Vehículos: Auto, Camión y Tractor.
-- Objetos: TunTunSahur, Jarrón con flor, PC de escritorio, Globo aerostático y Bicicleta.
-- Espacio: Cohete, Luna, Saturno, OVNI (`espacio_ovni`) y Astronauta (`espacio_astronauta`).
+- Animales (9): Perro (`perro_v3`, 12 pasos), Gato (`gato_v3`, 12 pasos), Conejo (`conejo_v2`, 12 pasos), Pez (`pez_v2`, 12 pasos), Tortuga (12 pasos), León (12 pasos), Elefante (12 pasos), Dinosaurio (12 pasos) y Jirafa (12 pasos).
+- Vehículos (3): Auto (9 pasos), Camión (12 pasos) y Tractor (12 pasos).
+- Objetos (5): TunTunSahur (11 pasos), Jarrón con flor (6 pasos), PC de escritorio (6 pasos), Globo aerostático (12 pasos) y Bicicleta (12 pasos).
+- Espacio (6): Cohete (12 pasos), Luna (12 pasos), Saturno (12 pasos), OVNI (`espacio_ovni`, 12 pasos), Astronauta (`espacio_astronauta`, 12 pasos) y Meteorito (`espacio_meteorito`, 8 pasos, assets en `assets/espacio/meteorito`).
 
-Objetos y Espacio ya abren sus galerías. Espacio dejó de mostrar “Próximamente” y usa `dibujosEspacio` en `InicioPage`.
+Objetos y Espacio tienen sus galerías completamente conectadas y funcionales.
+
+## Sistema de Mascotas y Evolución por Nivel
+
+Se implementó el sistema de compañeros elegibles con evolución automática ligada al nivel global del niño:
+- **Mascotas disponibles (5):** Dragón (`dragon`), Gato (`gato`), Perro (`perro`), Robot (`robot`) y Capibara (`capibara`).
+- **5 Etapas de Evolución por Mascota:**
+  - *Bronce (0–59 pts):* Evolución 1 (Forma inicial).
+  - *Plata (60–119 pts):* Evolución 2 (Forma ágil).
+  - *Oro (120–199 pts):* Evolución 3 (Forma fuerte/guardián).
+  - *Platino (200–279 pts):* Evolución 4 (Forma mística/héroe).
+  - *Diamante (280+ pts):* Evolución 5 (Forma suprema/leyenda).
+- **Arquitectura y Modelos:**
+  - `lib/models/mascota.dart`: Definición inmutable de las 5 mascotas y sus 5 etapas evolutivas con descripciones, emojis temáticos y rutas de assets previstas.
+  - `lib/services/mascota_service.dart`: Manejo de selección y detección de subida real de nivel (evita falsas celebraciones al cambiar de mascota en niveles avanzados).
+  - `lib/widgets/mascota_avatar.dart`: Renderizado seguro que carga el asset si está disponible (`assets/mascotas/<slug>/<nivel>.png`) o hace fallback automático al placeholder estilizado.
+  - `lib/pages/seleccionar_mascota_page.dart`: Pantalla *“Elegí tu compañero”* / *“Cambiar mascota”*.
+  - `lib/pages/mascota_page.dart`: Pantalla *“Mi mascota”* con avatar grande, progreso al siguiente nivel y las 5 etapas con candado/silueta misteriosa para las etapas futuras.
+- **Assets de mascotas completos (25/25 imágenes activas):**
+  - **Bronce (5/5):** `dragon/bronce.png`, `gato/bronce.png`, `perro/bronce.png`, `robot/bronce.png` y `capibara/bronce.png`.
+  - **Plata (5/5):** `dragon/plata.png`, `gato/plata.png`, `perro/plata.png`, `robot/plata.png` y `capibara/plata.png`.
+  - **Oro (5/5):** `dragon/oro.png`, `gato/oro.png`, `perro/oro.png`, `robot/oro.png` y `capibara/oro.png`.
+  - **Platino (5/5):** `dragon/platino.png`, `gato/platino.png`, `perro/platino.png`, `robot/platino.png` y `capibara/platino.png`.
+  - **Diamante (5/5):** `dragon/diamante.png`, `gato/diamante.png`, `perro/diamante.png`, `robot/diamante.png` y `capibara/diamante.png`.
+- **Persistencia (SharedPreferences):**
+  - `'mascota.seleccionada'`: ID de la mascota activa.
+  - `'mascota.nivel_celebrado'`: Nivel de la última evolución notificada.
+- **Secuencia de Celebración:**
+  - Tras completar un dibujo con foto se encadenan ordenadamente: 1) Celebración del dibujo → 2) Nuevos logros → 3) Evolución de mascota (`✨ ¡Tu mascota evolucionó!`) → 4) Pantalla final lista para interactuar.
+
+## Sistema de Logros / Medallas
+
+Se implementó un sistema de logros centralizado y offline:
+- **Modelos y Servicios:** `lib/models/logro.dart` y `lib/services/logros_service.dart`.
+- **9 Logros iniciales:**
+  1. *Primer artista:* completar 1 dibujo.
+  2. *En marcha:* completar 5 dibujos.
+  3. *Gran dibujante:* completar 10 dibujos.
+  4. *Maestro del lápiz:* completar 20 dibujos.
+  5. *Amigo de los animales:* completar 5 dibujos de Animales.
+  6. *Sobre ruedas:* completar todos los dibujos disponibles de Vehículos (calculado dinámicamente desde el catálogo).
+  7. *Coleccionista:* tener al menos 5 fotos guardadas en Mis creaciones.
+  8. *Explorador espacial:* completar 3 dibujos de Espacio.
+  9. *Maestro del espacio:* completar todos los dibujos disponibles de Espacio (calculado dinámicamente).
+- **Persistencia:** Guarda los IDs desbloqueados en `SharedPreferences` (`'logros.desbloqueados'`). No repite notificaciones ni duplica logros al rehacer dibujos.
+- **Celebración encadenada:** `CelebracionOverlay` soporta secuencias; al completar un dibujo con foto se dispara la celebración del dibujo seguida ordenadamente de las celebraciones de los nuevos logros desbloqueados (`🏅 ¡Nuevo logro!`).
+- **Pantalla "Mis logros":** `lib/pages/logros_page.dart` muestra todas las medallas con su progreso `X / N`, barra visual y medallas conseguidas.
+- **Acceso:** Botón visible *"Mis logros"* en la pantalla principal junto a *"Mis creaciones"*.
+
+## Celebración al completar dibujo
+
+Se implementó el componente `CelebracionOverlay` (`lib/widgets/celebracion_dibujo.dart`) utilizando 100% Flutter nativo (`CustomPainter` y `AnimationController` con curvas de rebote):
+- **Partículas:** Confeti rectangular giratorio en 3D, estrellas doradas de 5 puntas y destellos circulares en una paleta multicolor infantil.
+- **Cartel festivo:** Banner flotante con animación de escala/rebote que muestra `¡Muy bien!`, `¡<Nombre> completado!` y los puntos sumados (`+X puntos`), con soporte para secuencias de logros.
+- **Duración y comportamiento:** 2.4 segundos de animación fluida por elemento; se reproduce una sola vez al completar la foto y entrar a `DibujoFinalizadoPage(celebrarAlIniciar: true)`. Se desvanece de forma suave y no bloquea la pantalla (permite toque para descarte rápido o interacción posterior). Sin sonido y sin dependencias externas.
 
 ## Assets y recorte
 

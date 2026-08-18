@@ -582,6 +582,28 @@
                         ]
                     },
                     {
+                        "id": "espacio_meteorito",
+                        "nombre": "Meteorito",
+                        "animationType": "float",
+                        "categoria": "espacio",
+                        "emoji": "☄️",
+                        "color": "#FF7043",
+                        "dificultad": "Fácil",
+                        "edadSugerida": "7-10",
+                        "puntos": 14,
+                        "assetFolder": "assets/espacio/meteorito",
+                        "pasos": [
+                            { "guia": "Dibuja un círculo grande e irregular con bordes ondulados." },
+                            { "guia": "Agrega una línea curva cerca del borde para darle volumen a la roca." },
+                            { "guia": "Dibuja el primer cráter circular en la parte superior." },
+                            { "guia": "Agrega dos cráteres más de distintos tamaños en la superficie." },
+                            { "guia": "Dibuja pequeños puntos y marcas para darle textura al meteorito." },
+                            { "guia": "Traza las primeras llamas grandes que salen por detrás." },
+                            { "guia": "Completa las capas y curvas interiores de las llamas de fuego." },
+                            { "guia": "Agrega líneas de velocidad alrededor para mostrar cómo vuela por el espacio." }
+                        ]
+                    },
+                    {
                         "id":  "vehiculos_auto",
                         "nombre":  "Auto",
                         "animationType":  "drive",
